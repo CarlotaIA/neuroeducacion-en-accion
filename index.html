@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neurosidekick · Neuroeducación en Acción</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Lora:ital,wght@0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+:root {
+  --rosa:        #eb177e;
+  --verde:       #009e6a;
+  --rosa-claro:  #faa8d0;
+  --rosa-crema:  #f3e9e8;
+  --verde-claro: #b5ead8;
+  --verde-agua:  #e9f7f3;
+  --gris-texto:  #4a4a4a;
+  --blanco:      #ffffff;
+  --shadow:      0 4px 20px rgba(235,23,126,0.10);
+  --shadow-hover:0 8px 32px rgba(235,23,126,0.18);
+  --radius-lg:   24px;
+  --radius-xl:   40px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Montserrat',sans-serif;
+  background:var(--rosa-crema);
+  color:var(--gris-texto);
+  min-height:100vh;
+}
+
+/* ── HEADER ── */
+.site-header{
+  background:var(--blanco);
+  padding:18px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 2px 16px rgba(235,23,126,0.08);
+  position:sticky;top:0;z-index:100;
+}
+.site-header .logo img{height:52px;max-width:160px;object-fit:contain;}
+.site-header .logo .fallback{
+  font-family:'Caveat',cursive;font-weight:700;font-size:1.4rem;color:var(--rosa);
+}
+.header-title{
+  font-family:'Caveat',cursive;font-weight:700;
+  font-size:clamp(1.4rem,2.5vw,2rem);color:var(--rosa);
+  text-align:center;flex:1;
+}
+.header-badge{
+  background:var(--verde);color:white;
+  font-size:0.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:5px 14px;border-radius:20px;white-space:nowrap;
+}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,var(--rosa-crema) 0%,var(--verde-agua) 100%);
+  padding:28px 16px 24px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero::before,.hero::after{
+  content:'';position:absolute;border-radius:50%;opacity:.12;
+}
+.hero::before{
+  width:320px;height:320px;background:var(--rosa);
+  top:-80px;left:-80px;
+}
+.hero::after{
+  width:240px;height:240px;background:var(--verde);
+  bottom:-60px;right:-60px;
+}
+.hero h1{
+  font-family:'Caveat',cursive;font-weight:700;
+  font-size:clamp(2.4rem,5vw,3.6rem);
+  color:var(--rosa);
+  line-height:1.2;margin-bottom:12px;
+  position:relative;
+}
+.hero h1 span{color:var(--verde);}
+.hero p{
+  font-family:'Lora',serif;font-size:clamp(1rem,2vw,1.2rem);
+  color:var(--gris-texto);max-width:560px;margin:0 auto;
+  line-height:1.7;position:relative;
+}
+/* ── HERO ROW (split kids layout) ── */
+.hero-row{
+  display:flex;align-items:center;justify-content:center;
+  gap:0;position:relative;z-index:1;
+  max-width:960px;margin:0 auto;
+}
+.hero-text{flex:1;min-width:0;text-align:center;padding:0 20px;}
+.hero-kid{
+  flex:0 0 200px;width:200px;height:220px;
+  overflow:hidden;border-radius:16px;
+  box-shadow:0 6px 24px rgba(0,0,0,0.14);
+}
+.hero-kid img{width:100%;height:100%;object-fit:cover;display:block;}
+.hero-kid-l img{object-position:0% center;}
+.hero-kid-r img{object-position:100% center;}
+@media(max-width:700px){
+  .hero-kid{display:none;}
+  .hero-text{padding:0;}
+}
+/* ── NAV PILLS ── */
+.nav-pills{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  padding:24px 32px 8px;
+  position:sticky;top:80px;z-index:90;
+  background:rgba(243,233,232,0.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rosa-claro);
+}
+.nav-pill{
+  padding:9px 20px;border-radius:var(--radius-xl);
+  font-family:'Montserrat',sans-serif;font-weight:600;font-size:0.85rem;
+  cursor:pointer;border:2px solid transparent;
+  transition:all .2s;
+  background:white;color:var(--gris-texto);
+  border-color:var(--rosa-claro);
+  text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+}
+.nav-pill:hover{background:var(--rosa);color:white;border-color:var(--rosa);}
+.nav-pill.active{background:var(--rosa);color:white;border-color:var(--rosa);}
+.nav-pill.verde:hover,.nav-pill.verde.active{background:var(--verde);border-color:var(--verde);}
+
+/* ── MAIN CONTENT ── */
+.main-content{max-width:1100px;margin:0 auto;padding:40px 24px 80px;}
+
+/* ── SECTION ── */
+.content-section{display:none;animation:fadeIn .3s ease;}
+.content-section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+.section-hero{
+  background:white;border-radius:var(--radius-lg);
+  padding:36px 40px;margin-bottom:28px;
+  box-shadow:var(--shadow);
+  display:flex;align-items:flex-start;gap:28px;
+  border-left:6px solid var(--rosa);
+}
+.section-hero.verde{border-left-color:var(--verde);}
+.section-icon{font-size:3.5rem;flex-shrink:0;line-height:1;}
+.section-hero h2{
+  font-family:'Caveat',cursive;font-weight:700;
+  font-size:clamp(1.8rem,3vw,2.4rem);color:var(--rosa);
+  margin-bottom:8px;
+}
+.section-hero.verde h2{color:var(--verde);}
+.section-hero p{
+  font-family:'Lora',serif;font-size:1rem;line-height:1.75;color:var(--gris-texto);
+}
+
+/* ── CARDS GRID ── */
+.cards-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:18px;margin-bottom:28px;
+}
+.card{
+  background:white;border-radius:var(--radius-lg);
+  padding:24px;box-shadow:var(--shadow);
+  border:1.5px solid var(--rosa-claro);
+  transition:transform .2s,box-shadow .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+.card.verde-card{background:var(--verde-agua);border-color:var(--verde-claro);}
+.card .card-icon{font-size:2rem;margin-bottom:10px;}
+.card h3{
+  font-family:'Lora',serif;font-weight:600;font-size:1.05rem;
+  color:var(--rosa);margin-bottom:8px;
+}
+.card.verde-card h3{color:var(--verde);}
+.card p{font-size:0.88rem;line-height:1.65;color:var(--gris-texto);}
+
+/* ── HIGHLIGHT BOX ── */
+.highlight-box{
+  background:linear-gradient(135deg,#fff5fa 0%,var(--rosa-crema) 100%);
+  border-radius:var(--radius-lg);padding:28px 32px;
+  border:1.5px solid var(--rosa-claro);
+  margin-bottom:28px;
+}
+.highlight-box.verde{
+  background:linear-gradient(135deg,var(--verde-agua) 0%,#f0fbf7 100%);
+  border-color:var(--verde-claro);
+}
+.highlight-box h3{
+  font-family:'Caveat',cursive;font-weight:700;font-size:1.5rem;
+  color:var(--rosa);margin-bottom:14px;
+}
+.highlight-box.verde h3{color:var(--verde);}
+.highlight-box ul{list-style:none;padding:0;}
+.highlight-box ul li{
+  padding:7px 0 7px 24px;position:relative;
+  font-size:0.92rem;line-height:1.6;
+  border-bottom:1px solid rgba(235,23,126,0.08);
+}
+.highlight-box.verde ul li{border-bottom-color:rgba(0,158,106,0.08);}
+.highlight-box ul li:last-child{border-bottom:none;}
+.highlight-box ul li::before{
+  content:'●';position:absolute;left:0;
+  color:var(--rosa);font-size:0.6rem;top:11px;
+}
+.highlight-box.verde ul li::before{color:var(--verde);}
+
+/* ── PYRAMID ── */
+.pyramid-container{
+  background:white;border-radius:var(--radius-lg);
+  padding:32px;margin-bottom:28px;
+  box-shadow:var(--shadow);
+  text-align:center;
+}
+.pyramid-container h3{
+  font-family:'Caveat',cursive;font-weight:700;font-size:1.6rem;
+  color:var(--verde);margin-bottom:24px;
+}
+.pyramid-level{
+  border-radius:8px;margin:4px auto;color:white;
+  font-weight:600;font-size:0.88rem;
+  display:flex;align-items:center;justify-content:center;
+  padding:12px 16px;text-align:center;
+  transition:transform .15s;cursor:default;
+}
+.pyramid-level:hover{transform:scaleX(1.02);}
+
+/* ── STRATEGY CARDS ── */
+.strategy-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:16px;margin-bottom:28px;
+}
+.strategy-card{
+  background:white;border-radius:var(--radius-lg);
+  padding:22px;box-shadow:var(--shadow);
+  border-top:4px solid var(--rosa);
+  transition:transform .2s;
+}
+.strategy-card:hover{transform:translateY(-3px);}
+.strategy-card.v{border-top-color:var(--verde);}
+.strategy-card .s-icon{font-size:2.2rem;margin-bottom:10px;}
+.strategy-card h4{
+  font-family:'Lora',serif;font-weight:600;font-size:0.98rem;
+  color:var(--rosa);margin-bottom:8px;
+}
+.strategy-card.v h4{color:var(--verde);}
+.strategy-card p{font-size:0.84rem;line-height:1.6;color:#666;}
+
+/* ── TOOL CARDS ── */
+.tools-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:24px;margin-bottom:40px;
+}
+.tool-card{
+  background:white;border-radius:var(--radius-lg);
+  overflow:hidden;box-shadow:var(--shadow);
+  border:1.5px solid var(--rosa-claro);
+  transition:transform .2s,box-shadow .2s;
+}
+.tool-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);}
+.tool-card-header{
+  padding:32px 28px 20px;
+  text-align:center;
+  background:linear-gradient(135deg, var(--rosa-crema), white);
+}
+.tool-card-header .t-icon{font-size:3.5rem;display:block;margin-bottom:12px;}
+.tool-card-header h3{
+  font-family:'Caveat',cursive;font-weight:700;font-size:1.6rem;
+  color:var(--rosa);
+}
+.tool-card-header.v{background:linear-gradient(135deg,var(--verde-agua),white);}
+.tool-card-header.v h3{color:var(--verde);}
+.tool-card-body{padding:16px 28px 28px;}
+.tool-card-body p{font-size:0.9rem;line-height:1.65;color:var(--gris-texto);margin-bottom:16px;}
+.tool-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;}
+.tool-tag{
+  background:var(--rosa-crema);color:var(--rosa);
+  border:1px solid var(--rosa-claro);
+  padding:3px 10px;border-radius:12px;font-size:0.76rem;font-weight:600;
+}
+.tool-tag.v{background:var(--verde-agua);color:var(--verde);border-color:var(--verde-claro);}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 28px;border-radius:var(--radius-xl);
+  font-family:'Montserrat',sans-serif;font-weight:600;font-size:0.95rem;
+  cursor:pointer;border:none;text-decoration:none;
+  transition:all .2s;
+}
+.btn-rosa{background:var(--rosa);color:white;}
+.btn-rosa:hover{background:#c90f6a;transform:translateY(-2px);box-shadow:0 6px 20px rgba(235,23,126,.3);}
+.btn-verde{background:var(--verde);color:white;}
+.btn-verde:hover{background:#007a52;transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,158,106,.3);}
+.btn-outline{background:transparent;color:var(--rosa);border:2px solid var(--rosa);}
+.btn-outline:hover{background:var(--rosa);color:white;}
+.btn-full{width:100%;justify-content:center;}
+
+/* ── ALARM SECTION ── */
+.alarm-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:16px;margin-bottom:28px;
+}
+.alarm-card{
+  background:white;border-radius:var(--radius-lg);
+  padding:22px;border-left:5px solid #ff6b6b;
+  box-shadow:0 3px 12px rgba(255,107,107,.1);
+}
+.alarm-card h4{font-family:'Lora',serif;font-weight:600;font-size:.96rem;color:#e53935;margin-bottom:8px;}
+.alarm-card p{font-size:.85rem;line-height:1.6;color:#666;}
+.alarm-card .a-icon{font-size:1.6rem;margin-bottom:8px;}
+
+/* ── RITUAL CARDS ── */
+.rituals{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px;}
+@media(max-width:600px){.rituals{grid-template-columns:1fr;}}
+.ritual-card{
+  background:white;border-radius:var(--radius-lg);padding:24px;
+  box-shadow:var(--shadow);
+}
+.ritual-card h4{
+  font-family:'Caveat',cursive;font-weight:700;font-size:1.3rem;
+  margin-bottom:14px;
+}
+.ritual-card.entrada h4{color:var(--verde);}
+.ritual-card.salida h4{color:var(--rosa);}
+.ritual-steps{list-style:none;padding:0;}
+.ritual-steps li{
+  padding:7px 0 7px 32px;position:relative;
+  font-size:0.88rem;line-height:1.55;
+  border-bottom:1px solid var(--rosa-crema);
+}
+.ritual-steps li:last-child{border-bottom:none;}
+.ritual-steps li .step-num{
+  position:absolute;left:0;top:5px;
+  width:22px;height:22px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.7rem;font-weight:700;color:white;
+}
+.ritual-card.entrada .step-num{background:var(--verde);}
+.ritual-card.salida .step-num{background:var(--rosa);}
+
+/* ── BOOK CARDS ── */
+.biblio-section{margin-bottom:32px;}
+.biblio-section-header{font-family:'Montserrat',sans-serif;font-size:1rem;font-weight:700;color:var(--rosa);letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px;padding-bottom:6px;border-bottom:2px solid var(--rosa-crema);}
+.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:16px;margin-bottom:24px;}
+.book-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.08);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;}
+.book-card:hover{transform:translateY(-4px);box-shadow:0 6px 20px rgba(0,0,0,0.14);}
+.book-card a{text-decoration:none;color:inherit;display:flex;flex-direction:column;height:100%;}
+.book-cover-wrap{width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,var(--rosa-crema),var(--verde-agua));display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
+.book-cover{width:100%;height:100%;object-fit:cover;display:none;}
+.book-cover.loaded{display:block;}
+.book-cover-placeholder{font-size:2.2rem;opacity:.4;position:absolute;}
+.book-info{padding:9px 9px 11px;display:flex;flex-direction:column;flex:1;}
+.book-title{font-family:'Lora',serif;font-size:.8rem;font-weight:700;color:var(--gris-texto);line-height:1.3;margin-bottom:4px;flex:1;}
+.book-author{font-size:.7rem;color:#888;line-height:1.3;margin-bottom:8px;}
+.book-buy-btn{font-size:.7rem;font-weight:700;color:#fff;background:var(--verde);border-radius:20px;padding:4px 9px;text-align:center;transition:background .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.book-card:hover .book-buy-btn{background:var(--rosa);}
+.book-nolink .book-buy-btn{background:#ccc;color:#888;pointer-events:none;}
+.affiliate-disclaimer{font-size:.75rem;color:#999;border-top:1px solid #eee;padding-top:14px;margin-top:4px;line-height:1.6;}
+@media(max-width:640px){.book-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;}}
+
+/* ── FOOTER ── */
+footer{
+  background:white;padding:32px;
+  text-align:center;
+  border-top:1px solid var(--rosa-claro);
+  margin-top:40px;
+}
+footer .footer-logo img{height:44px;margin-bottom:12px;}
+footer p{font-size:0.8rem;color:#999;line-height:1.7;margin-bottom:8px;}
+footer .footer-links{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-bottom:12px;}
+footer .footer-links a{font-size:0.78rem;color:var(--rosa);text-decoration:none;}
+footer .footer-links a:hover{text-decoration:underline;}
+
+/* ── PHOSPHOR ICONS ── */
+.section-icon i, .card-icon i, .s-icon i, .a-icon i, .t-icon i {
+  display:block;line-height:1;
+}
+.section-icon i { font-size:3.2rem; color:var(--rosa); }
+.section-hero.verde .section-icon i { color:var(--verde); }
+.card-icon i { font-size:2rem; color:var(--rosa); }
+.card.verde-card .card-icon i { color:var(--verde); }
+.s-icon i { font-size:2rem; color:var(--rosa); }
+.strategy-card.v .s-icon i { color:var(--verde); }
+.a-icon i { font-size:1.8rem; color:#e53935; }
+.t-icon i { font-size:3.2rem; color:var(--rosa); }
+.tool-card-header.v .t-icon i { color:var(--verde); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .site-header{padding:14px 20px;}
+  .header-title{font-size:1.1rem;}
+  .nav-pills{padding:16px 16px 8px;}
+  .main-content{padding:28px 16px 60px;}
+  .section-hero{flex-direction:column;gap:12px;padding:24px 20px;}
+  .cards-grid,.strategy-grid,.tools-grid,.alarm-grid{grid-template-columns:1fr;}
+  .rituals{grid-template-columns:1fr;}
+  div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important;}
+  .highlight-box{padding:20px 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo">
+    <img id="logoImg" src="https://carlotalopezperedo.es/wp-content/uploads/2019/04/cropped-Logo-PNG.png"
+         alt="Carlota López-Peredo"
+         onerror="this.style.display='none';document.getElementById('logoFallback').style.display='block'">
+    <span id="logoFallback" class="fallback" style="display:none">CLP ✦</span>
+  </div>
+  <div class="header-title">✨ Neurosidekick</div>
+  <div class="header-badge">Curso 2026</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-row">
+    <div class="hero-kid hero-kid-l">
+      <img src="superheroes.jpg" alt="">
+    </div>
+    <div class="hero-text">
+      <h1>Neuroeducación <span>en Acción</span></h1>
+      <p>Recursos interactivos para maestras y maestros de primaria que quieren transformar su aula desde la ciencia del aprendizaje.</p>
+    </div>
+    <div class="hero-kid hero-kid-r">
+      <img src="superheroes.jpg" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- NAV PILLS -->
+<nav class="nav-pills" id="mainNav">
+  <button class="nav-pill active" onclick="showSection('cerebro',this)">🧠 Cerebro</button>
+  <button class="nav-pill" onclick="showSection('estres',this)">💛 Estrés</button>
+  <button class="nav-pill" onclick="showSection('ffee',this)">⚡ FFEE</button>
+  <button class="nav-pill" onclick="showSection('escudero',this)">🛡️ Plan del Escudero</button>
+  <button class="nav-pill" onclick="showSection('estrategias',this)">🎯 Estrategias</button>
+  <button class="nav-pill verde" onclick="showSection('herramientas',this)">🛠️ Herramientas Prácticas</button>
+  <button class="nav-pill" onclick="showSection('bibliografia',this)">📚 Bibliografía</button>
+</nav>
+
+<main class="main-content">
+
+<!-- ═══════════════ CEREBRO ═══════════════ -->
+<section id="cerebro" class="content-section active">
+
+  <div class="section-hero">
+    <div class="section-icon"><i class="ph-duotone ph-brain"></i></div>
+    <div>
+      <h2>El Cerebro que Aprende</h2>
+      <p>El cerebro de un niño en primaria está en plena construcción. Cada experiencia, cada movimiento y cada emoción deja huella. Entender cómo funciona es el primer superpoder del maestro.</p>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon"><i class="ph-duotone ph-stack"></i></div>
+      <h3>El Cerebro Triuno</h3>
+      <p>Tres sistemas integrados: el <strong>tronco encefálico</strong> (supervivencia y movimiento), el <strong>sistema límbico</strong> (emoción y memoria) y el <strong>neocórtex</strong> (pensamiento y aprendizaje). Para aprender, los tres tienen que trabajar juntos.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ph-duotone ph-lightning"></i></div>
+      <h3>Plasticidad Neuronal</h3>
+      <p>El cerebro cambia con cada experiencia. Las neuronas que se activan juntas, se conectan juntas. El aprendizaje es literalmente una <strong>reorganización de conexiones</strong> — y el maestro es el arquitecto de ese proceso.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ph-duotone ph-scan"></i></div>
+      <h3>Neuronas Espejo</h3>
+      <p>Los niños aprenden <strong>imitando</strong>. Las neuronas espejo se activan tanto cuando realizamos una acción como cuando la observamos. La calidad de presencia del maestro importa más de lo que creemos.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ph-duotone ph-waves"></i></div>
+      <h3>Ventana de Tolerancia</h3>
+      <p>Cada alumno tiene una zona óptima de activación donde el aprendizaje es posible. Fuera de ella (hiperactivación o hipoactivación), el cerebro no aprende — solo sobrevive. Reconocerla cambia todo.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ph-duotone ph-person-simple-run"></i></div>
+      <h3>Movimiento = Aprendizaje</h3>
+      <p>El cerebelito está profundamente conectado con el aprendizaje cognitivo. El movimiento no interrumpe la clase — <strong>la potencia</strong>. Cada vez que un niño se mueve, está literalmente preparando su cerebro para aprender.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ph-duotone ph-moon-stars"></i></div>
+      <h3>Sueño y Consolidación</h3>
+      <p>Durante el sueño el hipocampo transfiere memorias al neocórtex. Un niño que duerme mal no puede consolidar lo que aprende en clase. El sueño no es secundario — es parte del currículo oculto.</p>
+    </div>
+  </div>
+
+  <div class="pyramid-container">
+    <h3>Pirámide del Neurodesarrollo</h3>
+    <p style="font-size:.88rem;color:#999;margin-bottom:20px;font-family:'Montserrat',sans-serif">La base debe estar sólida antes de que el nivel superior pueda desarrollarse</p>
+    <div class="pyramid-level" style="width:30%;background:linear-gradient(135deg,#eb177e,#c90f6a)">Funciones Ejecutivas</div>
+    <div class="pyramid-level" style="width:45%;background:linear-gradient(135deg,#ff6b9d,#eb177e)">Atención · Memoria · Lenguaje</div>
+    <div class="pyramid-level" style="width:60%;background:linear-gradient(135deg,#009e6a,#007a52)">Percepción · Integración sensorial</div>
+    <div class="pyramid-level" style="width:75%;background:linear-gradient(135deg,#34c88a,#009e6a)">Desarrollo motor · Equilibrio · Coordinación</div>
+    <div class="pyramid-level" style="width:90%;background:linear-gradient(135deg,#b5ead8,#34c88a);color:#2a2a2a">Regulación sensorial · Sueño · Nutrición · Vínculos</div>
+  </div>
+
+  <div class="highlight-box">
+    <h3>🔑 Claves para el aula</h3>
+    <ul>
+      <li>Un niño que no puede estarse quieto <strong>no tiene mala conducta</strong> — tiene un sistema nervioso que pide movimiento</li>
+      <li>La emoción activa antes que la razón: si el niño está en estrés, el neocórtex se desconecta</li>
+      <li>El cerebro aprende mejor en <strong>ráfagas de 20 minutos</strong> con descansos activos entre medias</li>
+      <li>El aprendizaje multimodal (ver + escuchar + mover) crea conexiones más duraderas</li>
+      <li>La novedad y el humor activan la dopamina — el neurotransmisor del "quiero más de esto"</li>
+    </ul>
+  </div>
+
+</section>
+
+<!-- ═══════════════ ESTRÉS ═══════════════ -->
+<section id="estres" class="content-section">
+
+  <div class="section-hero verde">
+    <div class="section-icon"><i class="ph-duotone ph-warning-circle"></i></div>
+    <div>
+      <h2>Estrés, Emoción y Aprendizaje</h2>
+      <p>+ Estrés = − Aprendizaje. La amígdala escanea el peligro antes de que el cortex pueda pensar. Cuando el sistema de alarma se activa, el aprendizaje se detiene. Entender el estrés en el aula no es psicología — es neurociencia aplicada.</p>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card verde-card">
+      <div class="card-icon"><i class="ph-duotone ph-siren"></i></div>
+      <h3>La Amígdala: 2º Filtro Emocional</h3>
+      <p>Continuamente buscando el peligro. Solo dirige la información al cortex (cerebro pensante) cuando la situación es <strong>segura</strong>, tiene carga emocional relevante para mí, o es social. Cuando hay estrés, es reactiva — y el pensamiento se bloquea.</p>
+    </div>
+    <div class="card verde-card">
+      <div class="card-icon"><i class="ph-duotone ph-list-bullets"></i></div>
+      <h3>Causas del Estrés</h3>
+      <p>Desarrollo sensoriomotor incompleto · Falta de exploración en primeros años · Divorcios, pérdidas, dificultades económicas · Enseñanza con modelos estrictos y competitivos · Uso prolongado de carrito/silla · Pantallas y sedentarismo · Poco tiempo en el suelo (reptar, gatear, jugar) · Maltratos o abusos.</p>
+    </div>
+    <div class="card verde-card">
+      <div class="card-icon"><i class="ph-duotone ph-lightning"></i></div>
+      <h3>Modo Hulk: Fight · Fly · Freeze</h3>
+      <p>Ante el estrés, el cerebro activa una de tres respuestas automáticas: <strong>Lucha</strong> (agresividad, desafío, explosión), <strong>Huida</strong> (evitación, escape, fuga) o <strong>Bloqueo</strong> (parálisis, congelación, desconexión). No es elección — es neurobiología.</p>
+    </div>
+    <div class="card verde-card">
+      <div class="card-icon"><i class="ph-duotone ph-arrow-down"></i></div>
+      <h3>+ Estrés = − Aprendizaje</h3>
+      <p>Cuando el niño está estresado, la amígdala secuestra el control. El cortex prefrontal — sede del aprendizaje, la memoria y las funciones ejecutivas — queda fuera de juego. Un aula segura no es un lujo: es condición neurológica del aprendizaje.</p>
+    </div>
+  </div>
+
+  <div class="highlight-box verde">
+    <h3>Estrés en tu aula — 5 fuentes a gestionar</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:14px;">
+      <div style="background:white;border-radius:14px;padding:14px 10px;text-align:center;border:1.5px solid var(--verde-claro);">
+        <i class="ph-duotone ph-speaker-high" style="font-size:1.8rem;color:var(--verde);display:block;margin-bottom:6px;"></i>
+        <strong>Ruido</strong>
+      </div>
+      <div style="background:white;border-radius:14px;padding:14px 10px;text-align:center;border:1.5px solid var(--verde-claro);">
+        <i class="ph-duotone ph-person-simple-walk" style="font-size:1.8rem;color:var(--verde);display:block;margin-bottom:6px;"></i>
+        <strong>Movimiento</strong>
+      </div>
+      <div style="background:white;border-radius:14px;padding:14px 10px;text-align:center;border:1.5px solid var(--verde-claro);">
+        <i class="ph-duotone ph-layout" style="font-size:1.8rem;color:var(--verde);display:block;margin-bottom:6px;"></i>
+        <strong>Estructura</strong>
+      </div>
+      <div style="background:white;border-radius:14px;padding:14px 10px;text-align:center;border:1.5px solid var(--verde-claro);">
+        <i class="ph-duotone ph-list-numbers" style="font-size:1.8rem;color:var(--verde);display:block;margin-bottom:6px;"></i>
+        <strong>Orden</strong>
+      </div>
+      <div style="background:white;border-radius:14px;padding:14px 10px;text-align:center;border:1.5px solid var(--verde-claro);">
+        <i class="ph-duotone ph-heart" style="font-size:1.8rem;color:var(--verde);display:block;margin-bottom:6px;"></i>
+        <strong>Conexión</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <h3>Teoría del Iceberg — La conducta es solo la punta</h3>
+    <p style="margin-bottom:12px;font-style:italic;color:#777;">Lo que vemos es el 10%. Debajo están las causas reales:</p>
+    <ul>
+      <li><strong>Necesidades sensoriales</strong> no satisfechas</li>
+      <li><strong>Poco desarrollo psicomotor</strong> — le cuesta el autocontrol</li>
+      <li><strong>Falta de habilidades previas</strong> — no puede hacer lo que se le pide</li>
+      <li><strong>Automatizaciones y compensaciones</strong> incompletas</li>
+      <li><strong>Energía, hambre, sed, sueño</strong> — necesidades básicas no cubiertas</li>
+      <li><strong>Evitar una tarea</strong> indeseable o buscar tener control</li>
+    </ul>
+    <p style="margin-top:14px;font-weight:700;color:var(--verde);font-size:1rem;">Todo comportamiento es comunicación.</p>
+  </div>
+
+</section>
+
+<!-- ═══════════════ FFEE ═══════════════ -->
+<section id="ffee" class="content-section">
+
+  <div class="section-hero">
+    <div class="section-icon"><i class="ph-duotone ph-cpu"></i></div>
+    <div>
+      <h2>Funciones Ejecutivas</h2>
+      <p>Las funciones ejecutivas son el "director de orquesta" del cerebro. Sin ellas, todo el conocimiento del mundo no puede organizarse ni aplicarse. Son el puente entre intención y acción.</p>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon"><i class="ph-duotone ph-database"></i></div>
+      <h3>Memoria de Trabajo</h3>
+      <p>Capacidad de mantener información activa mientras la usas. Ejemplo: recordar las instrucciones de una tarea mientras la realizas. Se desarrolla hasta los 25 años. En primaria está en plena construcción.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ph-duotone ph-stop-circle"></i></div>
+      <h3>Control Inhibitorio</h3>
+      <p>Capacidad de frenar respuestas impulsivas y resistir distracciones. El clásico "pensar antes de actuar". Los niños con dificultades aquí no son "malcriados" — su freno neurológico está en desarrollo.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ph-duotone ph-arrows-clockwise"></i></div>
+      <h3>Flexibilidad Cognitiva</h3>
+      <p>Capacidad de cambiar de perspectiva, adaptarse a cambios y pensar de forma creativa. Es la "plasticidad mental". Los niños rígidos en el pensamiento a menudo tienen dificultades en esta función.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ph-duotone ph-clipboard-text"></i></div>
+      <h3>Planificación y Organización</h3>
+      <p>Capacidad de anticipar pasos, ordenar acciones y gestionar el tiempo. Crítica para tareas complejas. Muchos niños "perezosos" en realidad no saben por dónde empezar.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ph-duotone ph-crosshair"></i></div>
+      <h3>Metacognición</h3>
+      <p>Pensar sobre el propio pensamiento. Saber qué sabes, qué no sabes y cómo aprendes. Es la base del aprendizaje autónomo. Se entrena explícitamente — no aparece sola.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ph-duotone ph-fire"></i></div>
+      <h3>Gestión Emocional</h3>
+      <p>Regulación de la intensidad y duración de las emociones. Componente ejecutivo fundamental que conecta el sistema límbico con el prefrontal. Sin ella, las otras FFEE colapsan.</p>
+    </div>
+  </div>
+
+  <div class="pyramid-container">
+    <h3>Pirámide de las FFEE en Primaria</h3>
+    <p style="font-size:.88rem;color:#999;margin-bottom:20px;font-family:'Montserrat',sans-serif">Desarrollo aproximado por etapas</p>
+    <div class="pyramid-level" style="width:35%;background:linear-gradient(135deg,#eb177e,#c90f6a)">Metacognición · Razonamiento abstracto<br><small style="font-weight:400;opacity:.85">10-12 años</small></div>
+    <div class="pyramid-level" style="width:52%;background:linear-gradient(135deg,#ff6b9d,#eb177e)">Planificación · Organización · Gestión tiempo<br><small style="font-weight:400;opacity:.85">8-10 años</small></div>
+    <div class="pyramid-level" style="width:68%;background:linear-gradient(135deg,#009e6a,#007a52)">Flexibilidad cognitiva · Iniciativa<br><small style="font-weight:400;opacity:.85">6-9 años</small></div>
+    <div class="pyramid-level" style="width:84%;background:linear-gradient(135deg,#34c88a,#009e6a)">Control inhibitorio · Memoria de trabajo<br><small style="font-weight:400;opacity:.85">4-7 años</small></div>
+    <div class="pyramid-level" style="width:98%;background:linear-gradient(135deg,#b5ead8,#34c88a);color:#2a2a2a">Regulación emocional y atencional — BASE<br><small style="font-weight:400;opacity:.7">0-6 años, pero se fortalece toda la infancia</small></div>
+  </div>
+
+  <div class="highlight-box verde">
+    <h3>🎮 Estrategias en el aula para FFEE</h3>
+    <ul>
+      <li><strong>Juegos de turnos y espera:</strong> ajedrez, damas, dominó — entrenan control inhibitorio de forma natural</li>
+      <li><strong>Instrucciones en pasos visuales:</strong> no más de 3 pasos a la vez, con apoyo visual. Ayuda a la memoria de trabajo</li>
+      <li><strong>Rutinas predecibles:</strong> la predictibilidad libera recursos cognitivos. Menos energía para "qué pasará" = más energía para aprender</li>
+      <li><strong>Pausa estratégica:</strong> "Para 3 segundos y piensa antes de responder." Entrena el freno inhibitorio</li>
+      <li><strong>Preguntas metacognitivas:</strong> "¿Cómo sabes que lo has entendido? ¿Qué harías diferente la próxima vez?"</li>
+      <li><strong>Juegos de categorización y clasificación:</strong> trabajan flexibilidad cognitiva y organización</li>
+    </ul>
+  </div>
+
+
+</section>
+
+<!-- ═══════════════ ESCUDERO ═══════════════ -->
+<section id="escudero" class="content-section">
+
+  <div class="section-hero">
+    <div class="section-icon"><i class="ph-duotone ph-shield-star"></i></div>
+    <div>
+      <h2>Plan del Escudero</h2>
+      <p><em>"Ayudar a los niños a desarrollar sus superpoderes y acompañarles a ser el superhéroe que todos llevan dentro. Prepararles para el éxito académico y humano."</em></p>
+    </div>
+  </div>
+
+  <!-- PILARES -->
+  <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+    <div class="card" style="text-align:center;">
+      <div class="card-icon" style="justify-content:center;"><i class="ph-duotone ph-eye"></i></div>
+      <h3>SuperVisión</h3>
+      <p>Ver al niño desde sus superpoderes, no desde sus etiquetas. Cambiar la lente.</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div class="card-icon" style="justify-content:center;"><i class="ph-duotone ph-chats-circle"></i></div>
+      <h3>Palabras</h3>
+      <p>Lenguaje que conecta y empodera. Frases que abren en lugar de cerrar.</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div class="card-icon" style="justify-content:center;"><i class="ph-duotone ph-person-simple-walk"></i></div>
+      <h3>Movimiento</h3>
+      <p>El cuerpo y el corazón activan la mente. Mover para aprender y regularse.</p>
+    </div>
+  </div>
+
+  <!-- 4 PASOS -->
+  <h3 style="font-family:'Caveat',cursive;font-weight:700;font-size:1.6rem;color:var(--rosa);margin:28px 0 16px;">Los 4 Pasos del Plan Sidekick</h3>
+  <div class="cards-grid">
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <span style="background:var(--rosa);color:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;flex-shrink:0;">1</span>
+        <h3 style="margin:0;">Investigar</h3>
+      </div>
+      <p><strong>Modo Hulk:</strong> ¿Lucha, huida o bloqueo? <strong>Teoría del Iceberg:</strong> ¿qué hay debajo de la conducta? <strong>La Mirada Escudero:</strong> ¿qué está comunicando este niño realmente?</p>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <span style="background:var(--rosa);color:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;flex-shrink:0;">2</span>
+        <h3 style="margin:0;">La SuperMirada</h3>
+      </div>
+      <p>Cambiar la <strong>etiqueta</strong> por el <strong>superpoder</strong>. Ver al niño desde sus fortalezas reales. Reencuadrar lo que el aula interpreta como problema.</p>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <span style="background:var(--verde);color:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;flex-shrink:0;">3</span>
+        <h3 style="margin:0;">SuperConexión</h3>
+      </div>
+      <p><strong>Empatía</strong> · <strong>KISS</strong> — Keep It Simply Sweet: concreto y apela a su superpoder · <strong>Lenguaje no verbal</strong>: 7% palabras / 38% tono vocal / 55% gestos y cuerpo (Mehrabian).</p>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <span style="background:var(--verde);color:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;flex-shrink:0;">4</span>
+        <h3 style="margin:0;">El Plan</h3>
+      </div>
+      <p><strong>Reconectar</strong> con el niño · Objetivo a <strong>corto y largo plazo</strong> · Actuar <strong>con estructura</strong>. Siempre cuando el cerebro está tranquilo — no en el momento de activación.</p>
+    </div>
+  </div>
+
+  <!-- SUPERMIRADA TABLE -->
+  <div class="highlight-box">
+    <h3>La SuperMirada — De Etiqueta a Superpoder</h3>
+    <div style="overflow-x:auto;margin-top:14px;">
+      <table style="width:100%;border-collapse:collapse;font-size:0.9rem;font-family:'Montserrat',sans-serif;">
+        <thead>
+          <tr>
+            <th style="background:var(--rosa-claro);padding:11px 16px;text-align:left;border-radius:10px 0 0 0;font-weight:700;">Etiqueta que vemos</th>
+            <th style="background:var(--verde-claro);padding:11px 16px;text-align:left;border-radius:0 10px 0 0;font-weight:700;color:var(--verde);">Superpoder real</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:var(--rosa-crema);">
+            <td style="padding:10px 16px;">Enérgico / TDAH</td>
+            <td style="padding:10px 16px;font-weight:600;color:var(--verde);">Energía incombustible</td>
+          </tr>
+          <tr style="background:white;">
+            <td style="padding:10px 16px;">Despistado</td>
+            <td style="padding:10px 16px;font-weight:600;color:var(--verde);">Imaginación sin límites · Ve todos los detalles</td>
+          </tr>
+          <tr style="background:var(--rosa-crema);">
+            <td style="padding:10px 16px;">Desafiante</td>
+            <td style="padding:10px 16px;font-weight:600;color:var(--verde);">Búsqueda de la justicia</td>
+          </tr>
+          <tr style="background:white;">
+            <td style="padding:10px 16px;">Lento / Perfeccionista</td>
+            <td style="padding:10px 16px;font-weight:600;color:var(--verde);">Deportista comprometido · Alta exigencia propia</td>
+          </tr>
+          <tr style="background:var(--rosa-crema);">
+            <td style="padding:10px 16px;border-radius:0 0 0 10px;">Infantil</td>
+            <td style="padding:10px 16px;font-weight:600;color:var(--verde);border-radius:0 0 10px 0;">Inocencia · Creatividad · Juego vivo</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- NECESIDADES BÁSICAS -->
+  <div class="highlight-box verde">
+    <h3>Necesidades Básicas del Niño (Disciplina Positiva)</h3>
+    <p style="font-size:0.88rem;margin-bottom:12px;font-style:italic;">Cuando un niño actúa mal, suele ser porque una de estas necesidades no está cubierta:</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
+      <div style="background:white;border-radius:12px;padding:12px 16px;border-left:3px solid var(--verde);font-size:0.9rem;">Pertenezco y soy importante</div>
+      <div style="background:white;border-radius:12px;padding:12px 16px;border-left:3px solid var(--verde);font-size:0.9rem;">Soy capaz</div>
+      <div style="background:white;border-radius:12px;padding:12px 16px;border-left:3px solid var(--verde);font-size:0.9rem;">Contribuyo y soy necesario en el grupo</div>
+      <div style="background:white;border-radius:12px;padding:12px 16px;border-left:3px solid var(--verde);font-size:0.9rem;">Puedo intervenir en lo que sucede</div>
+      <div style="background:white;border-radius:12px;padding:12px 16px;border-left:3px solid var(--verde);font-size:0.9rem;">Gestiono mis emociones y me autorregulo</div>
+      <div style="background:white;border-radius:12px;padding:12px 16px;border-left:3px solid var(--verde);font-size:0.9rem;">Me siento seguro y tengo límites</div>
+    </div>
+  </div>
+
+  <!-- LENGUAJE BLOQUEADOR + EMPODERADOR -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0;">
+    <div class="highlight-box" style="margin:0;border-left:4px solid var(--rosa);">
+      <h3 style="color:var(--rosa);">Señales de alerta — lo que dice el alumno</h3>
+      <ul style="margin-top:10px;">
+        <li style="margin-bottom:8px;"><strong>"Yo no valgo para esto"</strong><br><span style="font-size:0.85rem;color:#777;">Miedo al fracaso o experiencias previas de desmotivación</span></li>
+        <li style="margin-bottom:8px;"><strong>"Da igual, total..."</strong><br><span style="font-size:0.85rem;color:#777;">El alumno ha renunciado a esforzarse</span></li>
+        <li style="margin-bottom:8px;"><strong>"Bueno, lo intento"</strong><br><span style="font-size:0.85rem;color:#777;">Duda y falta de confianza; ya anticipa el fracaso</span></li>
+        <li><strong>"No entiendo nada"</strong><br><span style="font-size:0.85rem;color:#777;">Señal de alerta: falta base o está muy estresado</span></li>
+      </ul>
+    </div>
+    <div class="highlight-box verde" style="margin:0;">
+      <h3 style="color:var(--verde);">Lenguaje para empoderar</h3>
+      <ul style="margin-top:10px;">
+        <li style="margin-bottom:8px;">"Cada vez que lo pruebas, <strong>tu cerebro crece</strong> un poco más."</li>
+        <li style="margin-bottom:8px;">"No tienes que ser perfecto/a, <strong>solo seguir probando</strong>."</li>
+        <li style="margin-bottom:8px;">"Cualquier progreso, aunque sea pequeño, <strong>siempre cuenta</strong>."</li>
+        <li>"Hoy lo hiciste mejor que ayer — <strong>eso es lo que importa</strong>."</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TIPS DEL ESCUDERO -->
+  <div class="highlight-box verde" style="margin-top:16px;">
+    <h3>Tips del Escudero — Tu Protocolo de Sesión</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+      <div style="background:white;border-radius:20px;padding:10px 18px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--verde-claro);font-size:0.9rem;">
+        <span style="background:var(--verde);color:white;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;flex-shrink:0;">1</span>
+        <strong>Rutina de inicio</strong>
+      </div>
+      <div style="background:white;border-radius:20px;padding:10px 18px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--verde-claro);font-size:0.9rem;">
+        <span style="background:var(--verde);color:white;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;flex-shrink:0;">2</span>
+        <strong>Breaks</strong>
+      </div>
+      <div style="background:white;border-radius:20px;padding:10px 18px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--verde-claro);font-size:0.9rem;">
+        <span style="background:var(--verde);color:white;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;flex-shrink:0;">3</span>
+        <strong>Sensación</strong>
+      </div>
+      <div style="background:white;border-radius:20px;padding:10px 18px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--verde-claro);font-size:0.9rem;">
+        <span style="background:var(--verde);color:white;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;flex-shrink:0;">4</span>
+        <strong>Movimiento</strong>
+      </div>
+      <div style="background:white;border-radius:20px;padding:10px 18px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--verde-claro);font-size:0.9rem;">
+        <span style="background:var(--verde);color:white;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;flex-shrink:0;">5</span>
+        <strong>Cierre</strong>
+      </div>
+    </div>
+    <p style="margin-top:14px;font-size:0.88rem;"><strong>Pausa de movimiento:</strong> antes de cada nuevo bloque de aprendizaje, 5 min de ejercicios vestibulares + agua + respiraciones. Mejora la atención y el aprendizaje. (Dr. Tomás Ortiz Alonso, UCM)</p>
+    <p style="margin-top:8px;font-size:0.88rem;"><strong>Brain Gym P.A.C.E.:</strong> Agua → Botones cerebrales → Marcha cruzada → Ganchos. Favorece hidratación, equilibrio y cruce de la línea media para pensar con claridad.</p>
+  </div>
+
+</section>
+
+<!-- ═══════════════ ESTRATEGIAS ═══════════════ -->
+<section id="estrategias" class="content-section">
+
+  <div class="section-hero verde">
+    <div class="section-icon"><i class="ph-duotone ph-target"></i></div>
+    <div>
+      <h2>Estrategias Neuroeducativas</h2>
+      <p>Herramientas concretas para aplicar desde mañana. No teoría — protocolos que funcionan porque están anclados en cómo aprende el cerebro real de los niños reales que tienes en tu aula.</p>
+    </div>
+  </div>
+
+  <!-- RITUALES -->
+  <h3 style="font-family:'Caveat',cursive;font-weight:700;font-size:1.5rem;color:var(--verde);margin:0 0 16px;">Rituales de Entrada y Salida</h3>
+  <div class="rituals">
+    <div class="ritual-card entrada">
+      <h4>🌅 Ritual de Entrada — Activar</h4>
+      <ul class="ritual-steps">
+        <li><span class="step-num">1</span><strong>Presencia del maestro:</strong> estar en la puerta, contacto visual, saludo nominal</li>
+        <li><span class="step-num">2</span><strong>Movimiento de activación:</strong> 3-5 min de movimiento bilateral o ejercicio cerebral</li>
+        <li><span class="step-num">3</span><strong>Check-in emocional:</strong> ¿cómo llegamos hoy? (con pictogramas para pequeños)</li>
+        <li><span class="step-num">4</span><strong>Intención de la sesión:</strong> "Hoy vamos a… y al final sabremos…"</li>
+        <li><span class="step-num">5</span><strong>Activación de conocimiento previo:</strong> un disparador de curiosidad o pregunta abierta</li>
+      </ul>
+    </div>
+    <div class="ritual-card salida">
+      <h4>🌙 Ritual de Salida — Consolidar</h4>
+      <ul class="ritual-steps">
+        <li><span class="step-num">1</span><strong>Revisión:</strong> "¿Qué hemos aprendido hoy? ¿Qué me quedo?"</li>
+        <li><span class="step-num">2</span><strong>Conexión emocional:</strong> cómo nos vamos — y si hay algo pendiente de hablar</li>
+        <li><span class="step-num">3</span><strong>Movimiento de cierre:</strong> estiramiento, ejercicio de respiración colectivo</li>
+        <li><span class="step-num">4</span><strong>Puente:</strong> "Mañana/en la próxima clase vamos a seguir con…"</li>
+        <li><span class="step-num">5</span><strong>Despedida activa:</strong> ritual propio del grupo (palmada, gesto, palabra)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- NEUROTIPS -->
+  <h3 style="font-family:'Caveat',cursive;font-weight:700;font-size:1.5rem;color:var(--rosa);margin:28px 0 16px;">Neurotips para el Aprendizaje</h3>
+  <div class="strategy-grid">
+    <div class="strategy-card">
+      <div class="s-icon"><i class="ph-duotone ph-person-simple-walk"></i></div>
+      <h4>Movimiento entre actividades</h4>
+      <p>2 minutos de movimiento entre bloques de trabajo aumentan la oxigenación cerebral y reset la atención. No es perder tiempo — es invertirlo.</p>
+    </div>
+    <div class="strategy-card v">
+      <div class="s-icon"><i class="ph-duotone ph-music-notes"></i></div>
+      <h4>Música para el estado</h4>
+      <p>Música sin letra a 60-80bpm para trabajo individual. Música rítmica para transiciones. Silencio para evaluaciones. La música es regulación auditiva.</p>
+    </div>
+    <div class="strategy-card">
+      <div class="s-icon"><i class="ph-duotone ph-drop-half"></i></div>
+      <h4>Hidratación activa</h4>
+      <p>El cerebro es 80% agua. Con una deshidratación del 2% la concentración cae un 20%. Agua en el aula, no como recompensa — como condición de aprendizaje.</p>
+    </div>
+    <div class="strategy-card v">
+      <div class="s-icon"><i class="ph-duotone ph-chats-circle"></i></div>
+      <h4>Comunicación con intención</h4>
+      <p>Contacto visual antes de hablar. Tono de voz regulado. Frases cortas y positivas. "Hazlo así" en lugar de "No hagas esto". El cerebro procesa primero la emoción del tono, luego las palabras.</p>
+    </div>
+    <div class="strategy-card">
+      <div class="s-icon"><i class="ph-duotone ph-repeat"></i></div>
+      <h4>Recuperación espaciada</h4>
+      <p>Revisar contenidos en intervalos crecientes (hoy, en 3 días, en 1 semana, en 1 mes) multiplica por 4 la retención a largo plazo. La repetición distribuida supera al estudio intensivo.</p>
+    </div>
+    <div class="strategy-card v">
+      <div class="s-icon"><i class="ph-duotone ph-hand"></i></div>
+      <h4>Aprendizaje con objetos</h4>
+      <p>El tacto y la manipulación activan múltiples áreas del córtex simultáneamente. Los objetos concretos antes que los abstractos — siempre. El cerebro aprende de lo concreto a lo abstracto.</p>
+    </div>
+    <div class="strategy-card">
+      <div class="s-icon"><i class="ph-duotone ph-trend-up"></i></div>
+      <h4>Señalar el progreso, no el resultado</h4>
+      <p>"Lo hiciste mejor que ayer" activa dopamina de forma sostenida. "Muy bien" activa dopamina de forma puntual. El feedback de proceso construye mentalidad de crecimiento.</p>
+    </div>
+    <div class="strategy-card v">
+      <div class="s-icon"><i class="ph-duotone ph-spiral"></i></div>
+      <h4>Minutos de mindfulness</h4>
+      <p>3 minutos de respiración consciente antes de una tarea difícil reducen el cortisol y activan el córtex prefrontal. No necesitas ser experto en meditación — solo constante.</p>
+    </div>
+  </div>
+
+  <!-- SIGNOS DE ALARMA — al final -->
+  <h3 style="font-family:'Caveat',cursive;font-weight:700;font-size:1.5rem;color:var(--rosa);margin:36px 0 16px;">Signos de Alarma en Primaria</h3>
+  <div class="alarm-grid">
+    <div class="alarm-card">
+      <div class="a-icon"><i class="ph-duotone ph-eye"></i></div>
+      <h4>Visual</h4>
+      <p>Se acerca mucho al papel, pierde el renglón, se salta palabras, dolor de cabeza al leer, entrecierra ojos, mueve la cabeza en lugar de los ojos.</p>
+    </div>
+    <div class="alarm-card">
+      <div class="a-icon"><i class="ph-duotone ph-ear"></i></div>
+      <h4>Auditivo / Procesamiento</h4>
+      <p>Pide que se repitan instrucciones, confunde sonidos similares, dificultad para seguir conversaciones en grupo, se distrae con ruido de fondo.</p>
+    </div>
+    <div class="alarm-card">
+      <div class="a-icon"><i class="ph-duotone ph-pencil-simple"></i></div>
+      <h4>Motor / Grafomotor</h4>
+      <p>Letra muy irregular, agarre inadecuado del lápiz, fatiga al escribir, dificultad para mantenerse dentro de líneas, poca fuerza o exceso de presión.</p>
+    </div>
+    <div class="alarm-card">
+      <div class="a-icon"><i class="ph-duotone ph-puzzle-piece"></i></div>
+      <h4>Atención / FFEE</h4>
+      <p>Pierde el hilo de tareas multi-paso, olvida materiales, no gestiona el tiempo, muy impulsivo o extremadamente lento para iniciar tareas.</p>
+    </div>
+    <div class="alarm-card">
+      <div class="a-icon"><i class="ph-duotone ph-heart-break"></i></div>
+      <h4>Socioemocional</h4>
+      <p>Aislamiento, cambios bruscos de humor, llanto frecuente sin causa aparente, agresividad desproporcionada, miedos intensos o evitación escolar.</p>
+    </div>
+    <div class="alarm-card">
+      <div class="a-icon"><i class="ph-duotone ph-person-simple-run"></i></div>
+      <h4>Sensoriomotor</h4>
+      <p>Excesiva búsqueda sensorial (mordisquear, tocar todo) o evitación sensorial, torpeza motora frecuente, dificultad con equilibrio y coordinación.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════ HERRAMIENTAS PRÁCTICAS ═══════════════ -->
+<section id="herramientas" class="content-section">
+
+  <div class="section-hero verde">
+    <div class="section-icon"><i class="ph-duotone ph-toolbox"></i></div>
+    <div>
+      <h2>Herramientas Prácticas del Curso</h2>
+      <p>Tres aplicaciones interactivas para llevar directamente al aula. Diseñadas para proyectar, para que los alumnos usen, y para que el maestro explore nuevas formas de enseñar.</p>
+    </div>
+  </div>
+
+  <div class="tools-grid">
+
+    <!-- TOOL 1: GIMNASIO VISUAL -->
+    <div class="tool-card">
+      <div class="tool-card-header">
+        <span class="t-icon"><i class="ph-duotone ph-eye"></i></span>
+        <h3>Gimnasio Visual</h3>
+      </div>
+      <div class="tool-card-body">
+        <p>Aplicación interactiva de ejercicios de seguimiento visual, movimientos oculares, percepción y coordinación visomotriz. Diseñada para proyectar en clase y trabajar en grupo.</p>
+        <div class="tool-tags">
+          <span class="tool-tag">Seguimiento suave</span>
+          <span class="tool-tag">Sacádicos</span>
+          <span class="tool-tag">Ocho tumbado</span>
+          <span class="tool-tag">Vergencias</span>
+          <span class="tool-tag">Figura-fondo</span>
+        </div>
+        <a href="gimnasio-visual.html" class="btn btn-rosa btn-full" target="_blank">👁️ Abrir Gimnasio Visual →</a>
+      </div>
+    </div>
+
+    <!-- TOOL 2: SESIONES SENSORIOMOTORAS -->
+    <div class="tool-card">
+      <div class="tool-card-header v">
+        <span class="t-icon"><i class="ph-duotone ph-activity"></i></span>
+        <h3>Sesiones Sensoriomotoras</h3>
+      </div>
+      <div class="tool-card-body">
+        <p>Banco completo de actividades sensoriales y neuromotoras organizadas por sistema: vestibular, propioceptivo, táctil, visual, auditivo y más. Incluye guías de implementación y calendarios semanales.</p>
+        <div class="tool-tags">
+          <span class="tool-tag v">Vestibular</span>
+          <span class="tool-tag v">Propiocepción</span>
+          <span class="tool-tag v">Táctil</span>
+          <span class="tool-tag v">Brain Gym®</span>
+          <span class="tool-tag v">Calendario</span>
+        </div>
+        <a href="sesiones_sensoriales_neuromotoras.html" class="btn btn-verde btn-full" target="_blank">🤸 Abrir Sesiones →</a>
+      </div>
+    </div>
+
+    <!-- TOOL 3: RINCONES -->
+    <div class="tool-card">
+      <div class="tool-card-header">
+        <span class="t-icon"><i class="ph-duotone ph-squares-four"></i></span>
+        <h3>Rincones Sensoriomotores</h3>
+      </div>
+      <div class="tool-card-body">
+        <p>Guía práctica para crear rincones de regulación sensoriomotora en el aula de primaria. Cómo diseñarlos, qué materiales usar, cómo enseñar a los alumnos a usarlos con autonomía.</p>
+        <div class="tool-tags">
+          <span class="tool-tag">Rincón calma</span>
+          <span class="tool-tag">Rincón movimiento</span>
+          <span class="tool-tag">Materiales low-cost</span>
+          <span class="tool-tag">Gestión autónoma</span>
+        </div>
+        <a href="rincones_inclusion_aula.html" class="btn btn-rosa btn-full" target="_blank">🌈 Abrir Rincones →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RECURSOS ADICIONALES -->
+  <div class="highlight-box verde" style="margin-top:8px;">
+    <h3>📚 Más recursos del curso</h3>
+    <ul>
+      <li><strong>Workbook Sensoriomotor:</strong> cuaderno de trabajo con fichas y guías prácticas → <a href="https://drive.google.com/uc?export=download&id=17rHfAYgkdrUdBmXdQiJCvgxPlTglLWs9" style="color:var(--verde);font-weight:700;" target="_blank">⬇️ Descargar PDF</a> · <a href="workbook_sensoriales_neuromotoras.html" style="color:var(--gris-texto);" target="_blank">Ver online</a></li>
+      <li><strong>Espacio de Conexión y Aprendizaje:</strong> únete a la comunidad de educadoras en <a href="https://www.skool.com/academia-clp-brain-gym-mbl-9354/about?ref=b95672c1f0ff48e6826bf88e323e7349" style="color:var(--verde);" target="_blank">Transforma su Aprendizaje ↗</a></li>
+    </ul>
+  </div>
+
+</section>
+
+<!-- ═══════════════ BIBLIOGRAFÍA ═══════════════ -->
+<section id="bibliografia" class="content-section">
+
+  <div class="section-hero" style="background:linear-gradient(135deg,var(--rosa-crema),#f0f7f4);">
+    <div class="section-icon"><i class="ph-duotone ph-books"></i></div>
+    <div>
+      <h2>Bibliografía Recomendada</h2>
+      <p>Los libros que fundamentan la neuroeducación en el aula. Selección de Carlota López-Peredo para que puedas seguir aprendiendo a tu ritmo.</p>
+    </div>
+  </div>
+
+  
+  <div class="biblio-section">
+    <div class="biblio-section-header">🧠 Neurociencia y Cerebro</div>
+    <div class="book-grid">
+    <div class="book-card" data-search="El cerebro del niño Daniel Siegel Tina Bryson">
+      <a href="https://amzn.to/43HH2ob" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/61Pae8Jn0+L._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">El cerebro del niño</div>
+          <div class="book-author">Daniel J. Siegel y Tina Payne Bryson</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="El cerebro del niño libro de ejercicios Siegel Bryson">
+      <a href="https://amzn.to/4vfLUgz" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/71+h2lvgRFL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">El cerebro del niño — Libro de ejercicios</div>
+          <div class="book-author">Daniel J. Siegel y Tina Payne Bryson</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="El cerebro del niño explicado a los padres Álvaro Bilbao">
+      <a href="https://amzn.to/4eooRJ1" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/61z3MrkHvbL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">El cerebro del niño explicado a los padres</div>
+          <div class="book-author">Álvaro Bilbao</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="The Science of Parenting Margot Sunderland">
+      <a href="https://amzn.to/4uImGWS" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/51yc6Nm2raL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">The Science of Parenting</div>
+          <div class="book-author">Margot Sunderland</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="The Little Book Big Stuff About Brain Andrew Curran">
+      <a href="https://amzn.to/4aDFnnp" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/71LbfbXCopL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">The Little Book of Big Stuff About the Brain</div>
+          <div class="book-author">Andrew Curran</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="El cerebro manual de instrucciones John Ratey">
+      <a href="https://amzn.to/43FPCDX" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/31bc9PEJTGL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">El cerebro: Manual de instrucciones</div>
+          <div class="book-author">John J. Ratey</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="Research-Based Strategies Ignite Student Learning Judy Willis">
+      <a href="https://amzn.to/4vk7P6i" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/51R2W+Q1IiL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">Research-Based Strategies to Ignite Student Learning</div>
+          <div class="book-author">Judy Willis</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    </div>
+  </div>
+  <div class="biblio-section">
+    <div class="biblio-section-header">🏃 Movimiento y Aprendizaje</div>
+    <div class="book-grid">
+    <div class="book-card" data-search="A Moving Child Is a Learning Child Gill Connell Cheryl McCarthy">
+      <a href="https://amzn.to/3SsL3ua" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/713wCKtLOzL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">A Moving Child Is a Learning Child</div>
+          <div class="book-author">Gill Connell y Cheryl McCarthy</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="The Well Balanced Child Movement Early Learning Sally Goddard Blythe">
+      <a href="https://amzn.to/3QuAqX4" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/61Rtjd77tqL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">The Well Balanced Child</div>
+          <div class="book-author">Sally Goddard Blythe</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="What Babies Children Really Need Sally Goddard Blythe">
+      <a href="https://amzn.to/4uGjsDl" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/6120GxbHWyL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">What Babies and Children Really Need</div>
+          <div class="book-author">Sally Goddard Blythe</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="Aprender moviendo el cuerpo Carla Hannaford">
+      <a href="https://amzn.to/4elCxVa" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/81pbOqSnubL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">Aprender moviendo el cuerpo</div>
+          <div class="book-author">Carla Hannaford</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="Juegos para aprender estimular los sentidos niño">
+      <a href="https://amzn.to/4vMvvzL" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/71h7OKpUDiL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">Juegos para aprender y estimular los sentidos</div>
+          <div class="book-author">El Niño y su Mundo</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    </div>
+  </div>
+  <div class="biblio-section">
+    <div class="biblio-section-header">🔬 Neurodesarrollo</div>
+    <div class="book-grid">
+    <div class="book-card" data-search="CeroaTres 0a3 Jorge Ferré Veciana">
+      <a href="https://amzn.to/4eOMRX2" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/61Uw2qGmnsL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">Cer0atr3s</div>
+          <div class="book-author">Jorge Ferré Veciana y Mª del Mar Ferré</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="El desarrollo neurofuncional del niño trastornos Ferré Aribau">
+      <a href="https://amzn.to/4fOrrdQ" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/81PziQ+T6gL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">El desarrollo neurofuncional del niño y sus trastornos</div>
+          <div class="book-author">Jorge Ferré Veciana y Elisa Aribau Montón</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="Técnicas tratamiento trastornos lateralidad Jorge Ferré">
+      <a href="https://amzn.to/4vjdRE4" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/71stQyyQjkL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">Técnicas de tratamiento de los trastornos de la lateralidad</div>
+          <div class="book-author">Jorge Ferré Veciana</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="El desarrollo de la lateralidad infantil niño diestro zurdo Ferré">
+      <a href="https://amzn.to/49XLp24" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/71UZAb6pNJL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">El desarrollo de la lateralidad infantil</div>
+          <div class="book-author">Jorge Ferré Veciana</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="La otra cara de la hiperactividad Jorge Ferré Veciana">
+      <a href="https://amzn.to/4go6bvy" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/71TBMMf16zL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">La otra cara de la hiperactividad</div>
+          <div class="book-author">Jorge Ferré Veciana</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="Los trastornos de la atención hiperactividad Ferré Veciana">
+      <a href="https://amzn.to/4ozKVFo" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/71yrkXhZApL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">Los trastornos de la atención y la hiperactividad</div>
+          <div class="book-author">Jorge Ferré Veciana</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="Neuro-psico-pedagogía infantil Jorge Ferré Mar Ferré">
+      <a href="https://amzn.to/3SKdRyk" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/61Ja4KPKXsL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">Neuro-psico-pedagogía infantil</div>
+          <div class="book-author">Jorge Ferré y Mar Ferré</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="Ayúdale a despegar Iñaki Pastor Jara Acín">
+      <a href="https://amzn.to/4ehkD5O" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/81AGoUcFqiL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">¡Ayúdale a despegar!</div>
+          <div class="book-author">Iñaki Pastor y Jara Acín</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="Disconnected Kids Robert Melillo">
+      <a href="https://amzn.to/4v9n2a2" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/71LUP0838JL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">Disconnected Kids</div>
+          <div class="book-author">Dr. Robert Melillo</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="Tanta inteligencia tan poco rendimiento visión aprendizaje">
+      <a href="https://amzn.to/4owo11n" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/61MxmTzPUyL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">Tanta inteligencia, tan poco rendimiento</div>
+          <div class="book-author">Visión y aprendizaje</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    </div>
+  </div>
+  <div class="biblio-section">
+    <div class="biblio-section-header">💬 Comunicación y Relación</div>
+    <div class="book-grid">
+    <div class="book-card" data-search="Cómo hablar niños escuchen Adele Faber Elaine Mazlish">
+      <a href="https://amzn.to/4uG61mQ" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/719DqyAjCzL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">Cómo hablar para que los niños escuchen</div>
+          <div class="book-author">Adele Faber y Elaine Mazlish</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="Comunicación No Violenta Pilar de la Torre">
+      <a href="https://amzn.to/4wcra9B" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/81UrsPKkiNL._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">Fundamentos y prácticas de Comunicación No Violenta</div>
+          <div class="book-author">Pilar de la Torre</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    </div>
+  </div>
+  <div class="biblio-section">
+    <div class="biblio-section-header">🌱 Disciplina Positiva y Gestión del Aula</div>
+    <div class="book-grid">
+    <div class="book-card" data-search="Easy to Love Difficult to Discipline Becky Bailey">
+      <a href="https://amzn.to/4vMnUkQ" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/510JN0D4X6L._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">Easy to Love, Difficult to Discipline</div>
+          <div class="book-author">Becky A. Bailey</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="Conscious Discipline Becky Bailey">
+      <a href="https://amzn.to/3QwYAjI" target="_blank" rel="nofollow sponsored">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:none">📖</div><img class="book-cover loaded" src="https://m.media-amazon.com/images/I/31+0qwGLd+L._SL250_.jpg" alt="" loading="lazy"></div>
+        <div class="book-info">
+          <div class="book-title">Conscious Discipline</div>
+          <div class="book-author">Becky A. Bailey</div>
+          <div class="book-buy-btn">Ver en Amazon →</div>
+        </div>
+      </a>
+    </div>
+    <div class="book-card" data-search="Positive Discipline Everyday Parenting Joan Durrant">
+      <a href="https://resourcecentre.savethechildren.net/document/positive-discipline-everyday-parenting-pdep-fourth-edition" target="_blank" rel="nofollow">
+        <div class="book-cover-wrap"><div class="book-cover-placeholder" style="display:block;font-size:2.2rem;opacity:.4;position:absolute">📖</div><img class="book-cover" alt=""></div>
+        <div class="book-info">
+          <div class="book-title">Positive Discipline in Everyday Parenting</div>
+          <div class="book-author">Joan E. Durrant</div>
+          <div class="book-buy-btn">Leer gratis →</div>
+        </div>
+      </a>
+    </div>
+    </div>
+  </div>
+
+  <p class="affiliate-disclaimer">
+    En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.
+  </p>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <img src="https://carlotalopezperedo.es/wp-content/uploads/2019/04/cropped-Logo-PNG.png"
+         alt="Carlota López-Peredo"
+         onerror="this.style.display='none'"
+         style="height:44px;margin-bottom:12px;">
+  </div>
+  <div class="footer-links">
+    <a href="https://carlotalopezperedo.es/" target="_blank">carlotalopezperedo.es</a>
+    <a href="https://braingymmadrid.org" target="_blank">braingymmadrid.org</a>
+    <a href="https://carlotalopezperedo.es/privacidad/" target="_blank">Política de Privacidad</a>
+    <a href="https://carlotalopezperedo.es/cookies/" target="_blank">Política de Cookies</a>
+    <a href="https://carlotalopezperedo.es/contrato/" target="_blank">Aviso Legal</a>
+  </div>
+  <p>Neuroeducación en Acción — Curso de Formación para Maestros de Primaria · Madrid 2026</p>
+  <p style="margin-top:4px;">Copyright © 2026 Carlota López-Peredo. Todos los derechos reservados.</p>
+  <p style="margin-top:10px;font-size:.75rem;color:#bbb;">Cerebro, corazón y movimiento. Así se transforma el aprendizaje.</p>
+</footer>
+
+<script>
+function showSection(id, btn) {
+  // hide all sections
+  document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+  // deactivate all pills
+  document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+  // show target
+  document.getElementById(id).classList.add('active');
+  // activate pill
+  btn.classList.add('active');
+  // scroll to content
+  document.querySelector('.main-content').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// Logo fallback
+window.addEventListener('load', () => {
+  const img = document.getElementById('logoImg');
+  if (!img.complete || img.naturalHeight === 0) {
+    img.style.display = 'none';
+    const fb = document.getElementById('logoFallback');
+    if(fb) fb.style.display = 'block';
+  }
+});
+
+</script>
+</body>
+</html>

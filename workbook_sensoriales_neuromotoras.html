@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuaderno Sensoriomotor y Neuromotor · Neuroeducación en Acción</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rosa:        #eb177e;
+  --verde:       #009e6a;
+  --crema:       #f3e9e8;
+  --rosa-claro:  #faa8d0;
+  --verde-claro: #b5ead8;
+  --gris-linea:  #c8c8c8;
+  --texto:       #2d2d2d;
+  --acento:      #e67e22;
+  --acento-claro:#f4d4b8;
+  --mint:        #e9f7f3;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Montserrat', sans-serif; color: var(--texto); background: #e8e8e8; font-size: 10pt; line-height: 1.4; }
+
+@page { size: A4 portrait; margin: 8mm 10mm; }
+@media print {
+  html, body { width: 210mm; background: #fff; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { box-shadow: none !important; page-break-after: always; }
+}
+
+.page {
+  width: 190mm;
+  min-height: 277mm;
+  margin: 8mm auto;
+  padding: 7mm 8mm 6mm;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 18px rgba(0,0,0,0.13);
+  gap: 0;
+}
+
+/* ── DECORATIVE BACKGROUND BLOBS ── */
+.blob-tr {
+  position: absolute; top: -30px; right: -30px;
+  width: 90px; height: 90px;
+  border-radius: 60% 40% 70% 30% / 50% 60% 40% 60%;
+  opacity: 0.18; pointer-events: none; z-index: 0;
+}
+.blob-bl {
+  position: absolute; bottom: -30px; left: -30px;
+  width: 110px; height: 100px;
+  border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%;
+  opacity: 0.14; pointer-events: none; z-index: 0;
+}
+.blob-rosa  { background: var(--rosa); }
+.blob-verde { background: var(--verde); }
+.blob-acento { background: var(--acento); }
+.blob-mint  { background: var(--verde-claro); }
+
+.zap {
+  position: absolute;
+  width: 42px; height: 42px;
+  z-index: 2; pointer-events: none;
+}
+.zap svg { width: 100%; height: 100%; }
+
+.content { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; gap: 5px; }
+
+/* ── HEADER ── */
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 3px solid var(--acento);
+  padding-bottom: 6px; flex-shrink: 0;
+}
+.header-left { display: flex; align-items: center; gap: 10px; }
+.logo { height: 38px; width: auto; }
+.header-title h1 { font-family: 'Lora', serif; font-size: 12pt; font-weight: 700; color: var(--acento); line-height: 1.2; }
+.header-title h2 { font-family: 'Montserrat', sans-serif; font-size: 8pt; font-weight: 500; color: var(--verde); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 1px; }
+.header-badge {
+  background: var(--acento); color: #fff; border-radius: 50px;
+  padding: 4px 12px; text-align: center; line-height: 1.2; flex-shrink: 0;
+}
+.header-badge .badge-num { font-family: 'Caveat', cursive; font-size: 16pt; display: block; }
+.header-badge .badge-label { font-size: 6.5pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.header-badge.verde { background: var(--verde); }
+.header-badge.rosa  { background: var(--rosa); }
+
+/* ── SECTION TITLE ── */
+.section-title { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; flex-shrink: 0; }
+.section-icon {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+}
+.section-icon.acento  { background: var(--acento); color: #fff; }
+.section-icon.verde   { background: var(--verde);  color: #fff; }
+.section-icon.rosa    { background: var(--rosa);   color: #fff; }
+.section-icon.mint    { background: var(--verde-claro); color: var(--verde); }
+.section-title h3 { font-family: 'Lora', serif; font-size: 11pt; font-weight: 700; line-height: 1.2; }
+.section-title h3 span.hl-acento { color: var(--acento); font-family: 'Caveat', cursive; font-size: 13pt; }
+.section-title h3 span.hl-verde  { color: var(--verde);  font-family: 'Caveat', cursive; font-size: 13pt; }
+.section-title h3 span.hl-rosa   { color: var(--rosa);   font-family: 'Caveat', cursive; font-size: 13pt; }
+
+.divider { border: none; border-top: 1.5px dashed var(--acento-claro); flex-shrink: 0; margin: 4px 0; }
+.divider.verde { border-color: var(--verde-claro); }
+.bloque { flex-shrink: 0; }
+
+/* ── EXERCISE TABLE ── */
+.ex-table { width: 100%; border-collapse: collapse; font-size: 8pt; margin-bottom: 4px; }
+.ex-table thead th { background: var(--acento); color: #fff; padding: 4px 6px; text-align: left; font-weight: 600; font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.04em; }
+.ex-table thead th:first-child { border-radius: 6px 0 0 0; }
+.ex-table thead th:last-child  { border-radius: 0 6px 0 0; }
+.ex-table tbody tr:nth-child(even) { background: var(--acento-claro); }
+.ex-table tbody tr:nth-child(odd)  { background: #fff; }
+.ex-table tbody td { padding: 4px 6px; vertical-align: top; border-bottom: 1px solid #f0e0d0; }
+.ex-table tbody td:first-child { font-weight: 600; white-space: nowrap; }
+.ex-table .curso-badge {
+  display: inline-block; background: var(--crema); border: 1px solid var(--acento-claro);
+  border-radius: 20px; padding: 1px 6px; font-size: 6.5pt; font-weight: 600; white-space: nowrap; color: var(--acento);
+}
+.ex-table .curso-badge.verde { background: var(--mint); border-color: var(--verde-claro); color: var(--verde); }
+
+/* VERDE variant tables */
+.ex-table.verde thead th { background: var(--verde); }
+.ex-table.verde tbody tr:nth-child(even) { background: var(--mint); }
+.ex-table.verde tbody td { border-bottom: 1px solid #d0f0e5; }
+.ex-table.rosa thead th { background: var(--rosa); }
+.ex-table.rosa tbody tr:nth-child(even) { background: #fdeef6; }
+.ex-table.rosa tbody td { border-bottom: 1px solid #f8d0e8; }
+
+/* ── OBS / PLAN ZONE ── */
+.obs-plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 4px; }
+.obs-box { border: 1.5px solid var(--acento-claro); border-radius: 7px; padding: 5px 6px; }
+.obs-box.verde-border { border-color: var(--verde-claro); }
+.obs-box.rosa-border  { border-color: var(--rosa-claro); }
+.obs-box-title { font-size: 7pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--acento); margin-bottom: 4px; display: flex; align-items: center; gap: 4px; }
+.obs-box-title.verde { color: var(--verde); }
+.obs-box-title.rosa  { color: var(--rosa); }
+.write-line { border-bottom: 1px solid var(--gris-linea); height: 13px; margin-bottom: 2px; }
+.write-label { font-size: 6.5pt; color: #aaa; margin-bottom: 2px; }
+
+/* ── CHECKLIST ALERTS ── */
+.alerts-box { background: #fff8f5; border: 1.5px solid var(--acento-claro); border-left: 4px solid var(--acento); border-radius: 0 7px 7px 0; padding: 5px 7px; }
+.alerts-box.verde { background: #f3fdf8; border-color: var(--verde-claro); border-left-color: var(--verde); }
+.alerts-box.rosa  { background: #fff0f7; border-color: var(--rosa-claro); border-left-color: var(--rosa); }
+.alerts-title { font-size: 7.5pt; font-weight: 700; color: var(--acento); margin-bottom: 4px; display: flex; align-items: center; gap: 5px; }
+.alerts-title.verde { color: var(--verde); }
+.alerts-title.rosa  { color: var(--rosa); }
+.alerts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+.alert-item { display: flex; align-items: flex-start; gap: 4px; font-size: 7.5pt; line-height: 1.3; }
+.alert-box { width: 10px; height: 10px; border: 1.5px solid var(--acento); border-radius: 2px; flex-shrink: 0; margin-top: 1px; }
+.alert-box.verde { border-color: var(--verde); }
+.alert-box.rosa  { border-color: var(--rosa); }
+
+/* ── REFLECTION ZONE ── */
+.reflection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.reflection-box { border: 1.5px solid var(--gris-linea); border-radius: 7px; padding: 5px 6px; }
+.reflection-box.ok  { border-color: var(--verde-claro); background: #f3fdf8; }
+.reflection-box.nok { border-color: var(--acento-claro); background: #fff8f5; }
+.reflection-title { font-size: 7.5pt; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 4px; }
+.reflection-title.ok  { color: var(--verde); }
+.reflection-title.nok { color: var(--acento); }
+
+/* ── COVER PAGE ── */
+.cover-blob-bg {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  overflow: hidden; pointer-events: none; z-index: 0;
+}
+.cover-title-wrap { position: relative; z-index: 1; text-align: center; padding: 14mm 8mm 6mm; }
+.cover-main-title { font-family: 'Caveat', cursive; font-size: 36pt; color: var(--acento); line-height: 1.1; }
+.cover-sub { font-family: 'Lora', serif; font-size: 15pt; color: var(--verde); font-weight: 700; margin-top: 4px; }
+.cover-tagline { font-size: 9pt; color: var(--texto); margin-top: 10px; font-style: italic; }
+.cover-systems { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 10mm 0; }
+.cover-pill {
+  padding: 6px 14px; border-radius: 30px; font-size: 9pt; font-weight: 600;
+  display: flex; align-items: center; gap: 5px;
+}
+.cover-pill.acento { background: var(--acento); color: #fff; }
+.cover-pill.verde  { background: var(--verde); color: #fff; }
+.cover-pill.rosa   { background: var(--rosa); color: #fff; }
+.cover-pill.mint   { background: var(--verde-claro); color: var(--verde); border: 1.5px solid var(--verde); }
+.cover-pill.crema  { background: var(--crema); color: var(--acento); border: 1.5px solid var(--acento-claro); }
+
+.docente-box { border: 2px solid var(--acento-claro); border-radius: 10px; padding: 8px 12px; margin: 0 8mm; background: #fffaf7; }
+.docente-box label { font-size: 8pt; font-weight: 600; color: var(--acento); display: block; margin-bottom: 3px; }
+.docente-field { border: none; border-bottom: 1.5px solid var(--gris-linea); width: 100%; font-size: 10pt; padding-bottom: 2px; background: transparent; color: var(--texto); }
+.docente-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 8px; }
+
+/* ── CALENDAR TABLE ── */
+.cal-table { width: 100%; border-collapse: collapse; font-size: 8pt; margin-bottom: 5px; }
+.cal-table th { background: var(--acento); color: #fff; padding: 5px 7px; text-align: left; font-weight: 600; font-size: 7.5pt; }
+.cal-table th:first-child { border-radius: 6px 0 0 0; width: 60px; }
+.cal-table th:last-child  { border-radius: 0 6px 0 0; }
+.cal-table td { padding: 5px 7px; vertical-align: top; border-bottom: 1px solid #f0e0d0; font-size: 7.5pt; }
+.cal-table tr:nth-child(even) { background: var(--acento-claro); }
+.cal-table .mes { font-weight: 700; color: var(--acento); font-size: 8pt; }
+
+/* ── CYCLE TABS ── */
+.cycle-tabs { display: flex; gap: 4px; margin-bottom: 6px; }
+.cycle-tab {
+  flex: 1; text-align: center; padding: 5px 4px; border-radius: 6px 6px 0 0;
+  font-size: 7.5pt; font-weight: 700; cursor: default;
+  border-bottom: 3px solid transparent;
+}
+.cycle-tab.c1 { background: var(--crema); color: var(--acento); border-bottom-color: var(--acento); }
+.cycle-tab.c2 { background: var(--mint); color: var(--verde); border-bottom-color: var(--verde); }
+.cycle-tab.c3 { background: #fdeef6; color: var(--rosa); border-bottom-color: var(--rosa); }
+.cycle-tab .age { font-size: 6.5pt; font-weight: 400; display: block; }
+
+/* ── CYCLE CARD ── */
+.cycle-card { border: 2px solid var(--acento-claro); border-radius: 0 8px 8px 8px; padding: 7px 8px; margin-bottom: 5px; }
+.cycle-card.verde { border-color: var(--verde-claro); }
+.cycle-card.rosa  { border-color: var(--rosa-claro); }
+.cycle-title { font-family: 'Lora', serif; font-size: 10pt; font-weight: 700; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+.cycle-title .ct-badge { font-family: 'Caveat', cursive; font-size: 13pt; background: var(--acento); color: #fff; border-radius: 20px; padding: 1px 10px; }
+.cycle-title .ct-badge.verde { background: var(--verde); }
+.cycle-title .ct-badge.rosa  { background: var(--rosa); }
+
+/* ── PROGRESION STRIP ── */
+.prog-strip { display: flex; align-items: stretch; gap: 0; margin-bottom: 5px; border-radius: 7px; overflow: hidden; border: 1.5px solid var(--acento-claro); }
+.prog-step {
+  flex: 1; padding: 5px 6px; text-align: center; font-size: 7pt;
+  border-right: 1px dashed var(--acento-claro);
+  background: #fff;
+}
+.prog-step:last-child { border-right: none; }
+.prog-step .ps-label { font-weight: 700; font-size: 6.5pt; color: var(--acento); text-transform: uppercase; display: block; margin-bottom: 2px; }
+.prog-step.verde .ps-label { color: var(--verde); }
+.prog-step.rosa  .ps-label { color: var(--rosa); }
+
+/* ── SPECIAL ED TABLE ── */
+.sped-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.sped-card { border-radius: 8px; overflow: hidden; }
+.sped-header { padding: 5px 8px; font-size: 8pt; font-weight: 700; color: #fff; }
+.sped-header .sped-code { font-family: 'Caveat', cursive; font-size: 14pt; }
+.sped-header .sped-name { font-size: 7pt; font-weight: 500; opacity: 0.9; }
+.sped-body { background: #fafafa; border: 1.5px solid #e0e0e0; border-top: none; padding: 6px 8px; }
+.sped-body .do-label { font-size: 6.5pt; font-weight: 700; color: var(--verde); text-transform: uppercase; margin-bottom: 3px; }
+.sped-body .watch-label { font-size: 6.5pt; font-weight: 700; color: var(--acento); text-transform: uppercase; margin-top: 4px; margin-bottom: 2px; }
+.sped-body p { font-size: 7.5pt; line-height: 1.5; }
+.sped-body li { font-size: 7pt; line-height: 1.5; list-style: none; padding-left: 8px; position: relative; }
+.sped-body li::before { content: '→'; position: absolute; left: 0; color: var(--verde); font-size: 6pt; top: 2px; }
+
+/* ── DIARY ── */
+.diary-table { width: 100%; border-collapse: collapse; font-size: 7.5pt; margin-bottom: 5px; }
+.diary-table th { background: var(--verde); color: #fff; padding: 4px 6px; text-align: left; font-size: 7pt; font-weight: 600; }
+.diary-table th:first-child { border-radius: 6px 0 0 0; }
+.diary-table th:last-child  { border-radius: 0 6px 0 0; }
+.diary-table td { padding: 8px 6px; border-bottom: 1px solid #e8e8e8; vertical-align: top; }
+.diary-table tr:nth-child(even) { background: var(--mint); }
+
+/* ── FOOTER ── */
+.footer {
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid var(--crema); padding-top: 4px;
+  font-size: 6.5pt; color: #bbb; flex-shrink: 0; margin-top: auto;
+}
+.footer .brand { color: var(--acento); font-weight: 600; }
+.footer .caveat-small { font-family: 'Caveat', cursive; font-size: 9.5pt; color: var(--acento); }
+
+/* ── BRAIN GYM ── */
+.pace-strip { display: flex; gap: 4px; margin-bottom: 5px; }
+.pace-step { flex: 1; border-radius: 8px; padding: 6px 7px; text-align: center; }
+.pace-step .p-icon { font-size: 18px; display: block; }
+.pace-step .p-letter { font-family: 'Caveat', cursive; font-size: 16pt; font-weight: 700; display: block; line-height: 1; }
+.pace-step .p-name { font-size: 7pt; font-weight: 700; text-transform: uppercase; }
+.pace-step .p-move { font-size: 6.5pt; margin-top: 2px; }
+.pace-step.p-water  { background: #e3f4fc; }
+.pace-step.p-brain  { background: var(--crema); }
+.pace-step.p-clear  { background: var(--mint); }
+.pace-step.p-energy { background: #fdeef6; }
+
+.bg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 5px; }
+.bg-card { border: 1.5px solid var(--acento-claro); border-radius: 7px; padding: 5px 7px; }
+.bg-card .bg-title { font-size: 8pt; font-weight: 700; color: var(--acento); margin-bottom: 2px; display: flex; align-items: center; gap: 4px; }
+.bg-card .bg-title span { font-size: 6.5pt; font-weight: 400; color: #888; }
+.bg-card p { font-size: 7.5pt; line-height: 1.4; }
+
+/* ── AUTORREGULACIÓN CARD ── */
+.auto-card { background: linear-gradient(135deg, var(--mint) 0%, #fdeef6 100%); border: 2px solid var(--verde-claro); border-radius: 10px; padding: 7px 9px; margin-bottom: 5px; }
+.auto-card-title { font-family: 'Lora', serif; font-size: 10.5pt; font-weight: 700; color: var(--verde); margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+.auto-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.auto-step { background: #fff; border-radius: 7px; padding: 5px; text-align: center; box-shadow: 0 1px 4px rgba(0,150,100,0.08); }
+.auto-step .as-num { font-family: 'Caveat', cursive; font-size: 15pt; color: var(--rosa); line-height: 1; }
+.auto-step .as-title { font-size: 7pt; font-weight: 700; color: var(--verde); margin: 2px 0; }
+.auto-step .as-body { font-size: 6.5pt; color: #666; line-height: 1.3; }
+
+/* ── META CARD ── */
+.meta-card { background: var(--crema); border-left: 4px solid var(--acento); border-radius: 0 8px 8px 0; padding: 5px 8px; margin-bottom: 4px; font-size: 8pt; }
+.meta-card strong { color: var(--acento); }
+
+/* page break helper */
+.pb { page-break-after: always; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE 1: COVER -->
+<div class="page pb">
+  <div class="blob-tr blob-acento" style="width:130px;height:130px;top:-40px;right:-40px;opacity:0.12;"></div>
+  <div class="blob-bl blob-verde"  style="width:160px;height:140px;bottom:-50px;left:-50px;opacity:0.10;"></div>
+  <!-- ZAP top-right -->
+  <div class="zap" style="top:12mm;right:12mm;">
+    <svg viewBox="0 0 80 80"><polygon points="40,4 47,30 72,25 55,45 70,68 40,53 10,68 25,45 8,25 33,30" fill="#eb177e" stroke="white" stroke-width="2"/><text x="40" y="47" text-anchor="middle" font-family="Caveat" font-size="13" fill="white" font-weight="700">¡BG!</text></svg>
+  </div>
+
+  <div style="position:relative;z-index:1;display:flex;flex-direction:column;height:100%;justify-content:space-between;">
+    <!-- logo + title -->
+    <div style="text-align:center;padding:10mm 8mm 0;">
+      <img src="https://carlotalopezperedo.es/wp-content/uploads/2019/04/cropped-Logo-PNG.png" alt="CLP" style="height:55px;margin-bottom:8mm;">
+      <div style="font-family:'Montserrat',sans-serif;font-size:8pt;font-weight:600;color:var(--verde);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4mm;">Neuroeducación en Acción · CTIF Madrid</div>
+      <div style="font-family:'Caveat',cursive;font-size:34pt;color:var(--acento);line-height:1.0;">Cuaderno de Sesiones</div>
+      <div style="font-family:'Caveat',cursive;font-size:28pt;color:var(--verde);line-height:1.1;margin-bottom:3mm;">Sensoriomotoras y Neuromotoras</div>
+      <div style="font-size:9pt;color:#888;font-style:italic;margin-bottom:6mm;">Infantil · Primaria · Educación Especial</div>
+      <div style="font-family:'Lora',serif;font-size:11pt;color:var(--acento);font-weight:700;margin-bottom:6mm;">5–10 minutos al día cambian el aprendizaje</div>
+    </div>
+
+    <!-- systems pills -->
+    <div class="cover-systems">
+      <div class="cover-pill acento">🌀 Vestibular</div>
+      <div class="cover-pill verde">💪 Propioceptivo</div>
+      <div class="cover-pill rosa">🤚 Táctil</div>
+      <div class="cover-pill acento">👁️ Visual</div>
+      <div class="cover-pill verde">👂 Auditivo</div>
+      <div class="cover-pill mint">🔗 Neuromotor</div>
+      <div class="cover-pill crema">✨ Brain Gym®</div>
+    </div>
+
+    <!-- docente box -->
+    <div class="docente-box" style="margin:0 8mm 8mm;">
+      <div class="docente-row">
+        <div>
+          <label>Nombre del docente</label>
+          <div class="docente-field" style="border-bottom:1.5px solid var(--gris-linea);height:16px;"></div>
+        </div>
+        <div>
+          <label>Centro educativo</label>
+          <div class="docente-field" style="border-bottom:1.5px solid var(--gris-linea);height:16px;"></div>
+        </div>
+      </div>
+      <div>
+        <label>Curso / Etapa</label>
+        <div class="docente-field" style="border-bottom:1.5px solid var(--gris-linea);height:16px;"></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Fuentes: J. Ayres · Brain Gym® Dennison · INPP Goddard Blythe · Optometría conductual</span>
+      <span class="brand">carlotalopezperedo.es</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE 2: VESTIBULAR -->
+<div class="page pb">
+  <div class="blob-tr blob-acento"></div>
+  <div class="blob-bl blob-mint"></div>
+  <div class="content">
+    <header class="header">
+      <div class="header-left">
+        <img class="logo" src="https://carlotalopezperedo.es/wp-content/uploads/2019/04/cropped-Logo-PNG.png" alt="CLP">
+        <div class="header-title">
+          <h1>Neuroeducación en Acción</h1>
+          <h2>Superpoderes para el Aula · CTIF Madrid</h2>
+        </div>
+      </div>
+      <div class="header-badge">
+        <span class="badge-num">🌀</span>
+        <span class="badge-label">Vestibular</span>
+      </div>
+    </header>
+
+    <div class="bloque">
+      <div class="section-title">
+        <div class="section-icon acento">🌀</div>
+        <h3><span class="hl-acento">Sistema Vestibular</span> · Equilibrio · Gravedad · Alerta</h3>
+      </div>
+      <table class="ex-table">
+        <thead><tr><th style="width:28%">Ejercicio</th><th style="width:45%">Cómo hacerlo</th><th style="width:27%">Tiempo · Curso</th></tr></thead>
+        <tbody>
+          <tr><td>🐍 Reptil Despierto</td><td>Arrastrarse en decúbito prono moviendo brazo/pierna contrarios. Lento → ritmo → obstáculos.</td><td><span class="curso-badge">3–5 años · 1º–2º</span> 3–5 min</td></tr>
+          <tr><td>🦩 Equilibrista en Línea</td><td>Caminar sobre línea en suelo: adelante → atrás → lateral → ojos cerrados (3º+).</td><td><span class="curso-badge">P5–6º</span> 3 min</td></tr>
+          <tr><td>🐸 Saltos de Rana</td><td>Saltar con dos pies desde cuclillas. 3 series de 5. Variante: sobre aros en el suelo.</td><td><span class="curso-badge">3–5 años · 1º–2º</span> 2–3 min</td></tr>
+          <tr><td>🏔️ Montaña y Valle</td><td>Torso adelante/atrás con ojos fijos en un punto. 10 rep. lentas. Activa RVO.</td><td><span class="curso-badge">1º–6º</span> 3 min</td></tr>
+          <tr><td>🌊 Ola de Columna</td><td>Sentados: ola en clase, luego movimiento de columna en serpiente individual.</td><td><span class="curso-badge">3º–6º</span> 3–4 min</td></tr>
+          <tr><td>🦩 Flamenco + Reto</td><td>Equilibrio monopodal 30 seg. Añadir: ojos cerrados, cabeza girada, doble tarea cognitiva.</td><td><span class="curso-badge">2º–6º</span> 2–3 min</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="divider">
+
+    <div class="bloque">
+      <div class="section-title">
+        <div class="section-icon acento">📋</div>
+        <h3>Observación y Planificación semanal</h3>
+      </div>
+      <div class="obs-plan-grid">
+        <div class="obs-box">
+          <div class="obs-box-title">🔍 Observo en mi aula</div>
+          <div class="write-label">Comportamiento vestibular que llama mi atención</div>
+          <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+          <div class="write-label" style="margin-top:4px">Alumno/a que más lo necesita</div>
+          <div class="write-line"></div><div class="write-line"></div>
+        </div>
+        <div class="obs-box">
+          <div class="obs-box-title">🗓️ Lo voy a probar con</div>
+          <div class="write-label">Curso / grupo:</div>
+          <div class="write-line"></div>
+          <div class="write-label" style="margin-top:3px">Momento del día:</div>
+          <div class="write-line"></div>
+          <div class="write-label" style="margin-top:3px">Ejercicio elegido:</div>
+          <div class="write-line"></div>
+          <div class="write-line"></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="bloque">
+      <div class="alerts-box">
+        <div class="alerts-title">⚠️ Señales de alerta · ¿Qué veo en mi aula?</div>
+        <div class="alerts-grid">
+          <div class="alert-item"><div class="alert-box"></div><span>Se cae de la silla o se "derrite"</span></div>
+          <div class="alert-item"><div class="alert-box"></div><span>Mareo frecuente (transporte/clase)</span></div>
+          <div class="alert-item"><div class="alert-box"></div><span>Se balancea constantemente</span></div>
+          <div class="alert-item"><div class="alert-box"></div><span>Evita saltar / escalar / girar</span></div>
+          <div class="alert-item"><div class="alert-box"></div><span>Postura encorvada o hipertónica</span></div>
+          <div class="alert-item"><div class="alert-box"></div><span>Busca movimiento intenso sin parar</span></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="bloque">
+      <div class="section-title">
+        <div class="section-icon acento">✍️</div>
+        <h3>Reflexión posterior</h3>
+      </div>
+      <div class="reflection-grid">
+        <div class="reflection-box ok">
+          <div class="reflection-title ok">✅ Qué funcionó</div>
+          <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+        </div>
+        <div class="reflection-box nok">
+          <div class="reflection-title nok">🔧 Qué ajustar</div>
+          <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>🌀 Sistema Vestibular</span>
+      <span class="caveat-small">Equilibrio · Gravedad · Orientación</span>
+      <span class="brand">carlotalopezperedo.es</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE 3: PROPIOCEPTIVO -->
+<div class="page pb">
+  <div class="blob-tr blob-verde"></div>
+  <div class="blob-bl blob-acento"></div>
+  <div class="content">
+    <header class="header">
+      <div class="header-left">
+        <img class="logo" src="https://carlotalopezperedo.es/wp-content/uploads/2019/04/cropped-Logo-PNG.png" alt="CLP">
+        <div class="header-title">
+          <h1>Neuroeducación en Acción</h1>
+          <h2>Superpoderes para el Aula · CTIF Madrid</h2>
+        </div>
+      </div>
+      <div class="header-badge verde">
+        <span class="badge-num">💪</span>
+        <span class="badge-label">Propioceptivo</span>
+      </div>
+    </header>
+
+    <div class="bloque">
+      <div class="section-title">
+        <div class="section-icon verde">💪</div>
+        <h3><span class="hl-verde">Sistema Propioceptivo</span> · Presión · Músculos · Conciencia corporal</h3>
+      </div>
+      <table class="ex-table verde">
+        <thead><tr><th style="width:28%">Ejercicio</th><th style="width:45%">Cómo hacerlo</th><th style="width:27%">Tiempo · Curso</th></tr></thead>
+        <tbody>
+          <tr><td>🧱 Empujar la Pared</td><td>Manos a la altura de hombros. Empujar 10 seg, soltar 5, repetir 5 veces. O silla push-up.</td><td><span class="curso-badge verde">Todos los cursos</span> 1–2 min</td></tr>
+          <tr><td>🥊 Abrazo de Oso</td><td>Brazos cruzados apretados contra pecho, 10 seg. Repetir 3 veces.</td><td><span class="curso-badge verde">Todos los cursos</span> 1 min</td></tr>
+          <tr><td>🎒 Mochila Pesada</td><td>Tareas de "trabajo pesado": libros, materiales, mover sillas. ~10% del peso corporal.</td><td><span class="curso-badge verde">P4–6º</span> 5–10 min</td></tr>
+          <tr><td>🏋️ Isométricos en Silla</td><td>Empujar rodillas contra manos · tirar de la silla · palmas juntas. 10 seg cada uno.</td><td><span class="curso-badge verde">2º–6º</span> 2–3 min</td></tr>
+          <tr><td>🦵 Sentadilla Ninja</td><td>10 sentadillas lentas (3 seg bajando/subiendo). Nivel experto: una sola pierna.</td><td><span class="curso-badge verde">1º–6º</span> 2 min</td></tr>
+          <tr><td>🧵 Amasado de Plastilina</td><td>Plastilina resistente. Amasar, estirar, pellizcar con las dos manos. Siempre bilateral.</td><td><span class="curso-badge verde">3 años–3º</span> 3–5 min</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="divider verde">
+
+    <div class="bloque">
+      <div class="section-title">
+        <div class="section-icon verde">📋</div>
+        <h3>Observación y Planificación semanal</h3>
+      </div>
+      <div class="obs-plan-grid">
+        <div class="obs-box verde-border">
+          <div class="obs-box-title verde">🔍 Observo en mi aula</div>
+          <div class="write-label">Comportamiento propioceptivo llamativo</div>
+          <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+          <div class="write-label" style="margin-top:4px">Alumno/a que más lo necesita</div>
+          <div class="write-line"></div><div class="write-line"></div>
+        </div>
+        <div class="obs-box verde-border">
+          <div class="obs-box-title verde">🗓️ Lo voy a probar con</div>
+          <div class="write-label">Curso / grupo:</div>
+          <div class="write-line"></div>
+          <div class="write-label" style="margin-top:3px">Momento del día:</div>
+          <div class="write-line"></div>
+          <div class="write-label" style="margin-top:3px">Ejercicio elegido:</div>
+          <div class="write-line"></div><div class="write-line"></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider verde">
+
+    <div class="bloque">
+      <div class="alerts-box verde">
+        <div class="alerts-title verde">⚠️ Señales de alerta propioceptivas</div>
+        <div class="alerts-grid">
+          <div class="alert-item"><div class="alert-box verde"></div><span>Presión excesiva al escribir (rompe lápices)</span></div>
+          <div class="alert-item"><div class="alert-box verde"></div><span>Busca presión: objetos pesados, choca</span></div>
+          <div class="alert-item"><div class="alert-box verde"></div><span>Choca constantemente con cosas/personas</span></div>
+          <div class="alert-item"><div class="alert-box verde"></div><span>Muerde objetos o ropa frecuentemente</span></div>
+          <div class="alert-item"><div class="alert-box verde"></div><span>Tono muy bajo: se "cuelga" de todo</span></div>
+          <div class="alert-item"><div class="alert-box verde"></div><span>Fatigabilidad muscular, postura caída</span></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider verde">
+
+    <div class="bloque">
+      <div class="reflection-grid">
+        <div class="reflection-box ok">
+          <div class="reflection-title ok">✅ Qué funcionó</div>
+          <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+        </div>
+        <div class="reflection-box nok">
+          <div class="reflection-title nok">🔧 Qué ajustar</div>
+          <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>💪 Sistema Propioceptivo</span>
+      <span class="caveat-small">Presión · Músculos · Articulaciones</span>
+      <span class="brand">carlotalopezperedo.es</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE 4: TÁCTIL -->
+<div class="page pb">
+  <div class="blob-tr blob-rosa"></div>
+  <div class="blob-bl blob-verde"></div>
+  <div class="content">
+    <header class="header">
+      <div class="header-left">
+        <img class="logo" src="https://carlotalopezperedo.es/wp-content/uploads/2019/04/cropped-Logo-PNG.png" alt="CLP">
+        <div class="header-title">
+          <h1>Neuroeducación en Acción</h1>
+          <h2>Superpoderes para el Aula · CTIF Madrid</h2>
+        </div>
+      </div>
+      <div class="header-badge rosa">
+        <span class="badge-num">🤚</span>
+        <span class="badge-label">Táctil</span>
+      </div>
+    </header>
+
+    <div class="bloque">
+      <div class="section-title">
+        <div class="section-icon rosa">🤚</div>
+        <h3><span class="hl-rosa">Sistema Táctil</span> · Textura · Presión · Discriminación</h3>
+      </div>
+      <table class="ex-table rosa">
+        <thead><tr><th style="width:28%">Ejercicio</th><th style="width:45%">Cómo hacerlo</th><th style="width:27%">Tiempo · Curso</th></tr></thead>
+        <tbody>
+          <tr><td>🎲 Caja Misteriosa</td><td>Caja con agujero. El niño toca sin ver y describe. Usar letras/formas/objetos del aula.</td><td><span class="curso-badge">3 años–4º</span> 5 min</td></tr>
+          <tr><td>✏️ Escritura en Espalda</td><td>Por parejas: escribir letras/formas en la espalda con el dedo. El otro adivina.</td><td><span class="curso-badge">1º–6º</span> 4–5 min</td></tr>
+          <tr><td>🌊 Bandeja Sensorial</td><td>Arena, arroz, sal o harina. Escribir letras con el dedo. Rotar material mensualmente.</td><td><span class="curso-badge">3–5 años · 1º–2º</span> 5–8 min</td></tr>
+          <tr><td>🫧 Masaje de Manos</td><td>Cada niño masajea sus propias manos: dedos, palma, dorso, muñeca. Ritual pre-escritura.</td><td><span class="curso-badge">1º–6º</span> 3 min</td></tr>
+          <tr><td>🎨 Pintura con Dedos</td><td>Explorar con un dedo → mano → dos pulgares. Hablar sobre sensaciones.</td><td><span class="curso-badge">3 años–2º</span> 8–10 min</td></tr>
+          <tr><td>🧊 Hot/Cold Awareness</td><td>Tocar objetos de diferente temperatura segura. Identificar, localizar, describir.</td><td><span class="curso-badge">4 años–4º</span> 3 min</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="divider">
+
+    <div class="obs-plan-grid">
+      <div class="obs-box rosa-border">
+        <div class="obs-box-title rosa">🔍 Observo en mi aula</div>
+        <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+        <div class="write-label" style="margin-top:4px">Alumno/a que más lo necesita</div>
+        <div class="write-line"></div><div class="write-line"></div>
+      </div>
+      <div class="obs-box rosa-border">
+        <div class="obs-box-title rosa">🗓️ Lo voy a probar con</div>
+        <div class="write-label">Curso / grupo:</div><div class="write-line"></div>
+        <div class="write-label" style="margin-top:3px">Momento del día:</div><div class="write-line"></div>
+        <div class="write-label" style="margin-top:3px">Ejercicio elegido:</div>
+        <div class="write-line"></div><div class="write-line"></div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="alerts-box rosa">
+      <div class="alerts-title rosa">⚠️ Señales de alerta táctiles</div>
+      <div class="alerts-grid">
+        <div class="alert-item"><div class="alert-box rosa"></div><span>Reacción exagerada al contacto físico suave</span></div>
+        <div class="alert-item"><div class="alert-box rosa"></div><span>Busca texturas extremas (rugo/liso)</span></div>
+        <div class="alert-item"><div class="alert-box rosa"></div><span>Rechazo a texturas de ropa o comida</span></div>
+        <div class="alert-item"><div class="alert-box rosa"></div><span>Dificultad para tolerar el material escolar</span></div>
+        <div class="alert-item"><div class="alert-box rosa"></div><span>Se rasca, frota o pellizca con frecuencia</span></div>
+        <div class="alert-item"><div class="alert-box rosa"></div><span>No siente temperatura ni dolor claramente</span></div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="reflection-grid">
+      <div class="reflection-box ok"><div class="reflection-title ok">✅ Qué funcionó</div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflection-box nok"><div class="reflection-title nok">🔧 Qué ajustar</div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+    </div>
+
+    <div class="footer">
+      <span>🤚 Sistema Táctil</span>
+      <span class="caveat-small">Textura · Temperatura · Discriminación</span>
+      <span class="brand">carlotalopezperedo.es</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE 5: VISUAL -->
+<div class="page pb">
+  <div class="blob-tr blob-acento"></div>
+  <div class="blob-bl blob-rosa"></div>
+  <div class="content">
+    <header class="header">
+      <div class="header-left">
+        <img class="logo" src="https://carlotalopezperedo.es/wp-content/uploads/2019/04/cropped-Logo-PNG.png" alt="CLP">
+        <div class="header-title"><h1>Neuroeducación en Acción</h1><h2>Superpoderes para el Aula · CTIF Madrid</h2></div>
+      </div>
+      <div class="header-badge"><span class="badge-num">👁️</span><span class="badge-label">Visual</span></div>
+    </header>
+
+    <div class="bloque">
+      <div class="section-title"><div class="section-icon acento">👁️</div><h3><span class="hl-acento">Sistema Visual</span> · Seguimiento · Convergencia · Percepción</h3></div>
+      <table class="ex-table">
+        <thead><tr><th style="width:28%">Ejercicio</th><th style="width:45%">Cómo hacerlo</th><th style="width:27%">Tiempo · Curso</th></tr></thead>
+        <tbody>
+          <tr><td>🎯 El Lápiz Bailarín</td><td>Seguir el lápiz con los ojos (sin mover cabeza): H/V/diagonal/circular. 20 seg c/dir.</td><td><span class="curso-badge">5 años–6º</span> 3–4 min</td></tr>
+          <tr><td>🔭 Lejos–Cerca</td><td>Alternar mirada: dedo a 30 cm ↔ punto a 3+ metros. 20 repeticiones.</td><td><span class="curso-badge">1º–6º</span> 2–3 min</td></tr>
+          <tr><td>🔵 Convergencia del Pulgar</td><td>Pulgar a 50 cm, acercar lento a la nariz. 8 repeticiones lentas.</td><td><span class="curso-badge">2º–6º</span> 2 min</td></tr>
+          <tr><td>🖼️ Escaneado Visual</td><td>Imagen compleja: buscar todos los círculos rojos, letras "A"... movimiento izq-der.</td><td><span class="curso-badge">P5–6º</span> 3 min</td></tr>
+          <tr><td>🌑 Palming</td><td>Frotar palmas → tapar ojos sin presionar → oscuridad → respirar 90 seg.</td><td><span class="curso-badge">P4–6º</span> 2 min</td></tr>
+          <tr><td>👆 Saccades de Número</td><td>Dos tarjetas en la pared. Mover solo los ojos de una a otra al ritmo de la maestra.</td><td><span class="curso-badge">1º–6º</span> 3 min</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="divider">
+
+    <div class="obs-plan-grid">
+      <div class="obs-box">
+        <div class="obs-box-title">🔍 Observo en mi aula</div>
+        <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+        <div class="write-label" style="margin-top:4px">Alumno/a que más lo necesita</div>
+        <div class="write-line"></div><div class="write-line"></div>
+      </div>
+      <div class="obs-box">
+        <div class="obs-box-title">🗓️ Lo voy a probar con</div>
+        <div class="write-label">Curso / grupo:</div><div class="write-line"></div>
+        <div class="write-label" style="margin-top:3px">Momento del día:</div><div class="write-line"></div>
+        <div class="write-label" style="margin-top:3px">Ejercicio elegido:</div>
+        <div class="write-line"></div><div class="write-line"></div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="alerts-box">
+      <div class="alerts-title">⚠️ Señales de alerta visuales</div>
+      <div class="alerts-grid">
+        <div class="alert-item"><div class="alert-box"></div><span>Se frota los ojos al leer</span></div>
+        <div class="alert-item"><div class="alert-box"></div><span>Pierde la línea o el renglón frecuentemente</span></div>
+        <div class="alert-item"><div class="alert-box"></div><span>Inclina la cabeza sobre el papel</span></div>
+        <div class="alert-item"><div class="alert-box"></div><span>Invierte letras (b/d · p/q) después de 2º</span></div>
+        <div class="alert-item"><div class="alert-box"></div><span>Diplopía o visión borrosa al leer</span></div>
+        <div class="alert-item"><div class="alert-box"></div><span>Omite palabras o salta líneas al copiar</span></div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="reflection-grid">
+      <div class="reflection-box ok"><div class="reflection-title ok">✅ Qué funcionó</div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflection-box nok"><div class="reflection-title nok">🔧 Qué ajustar</div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+    </div>
+
+    <div class="footer"><span>👁️ Sistema Visual</span><span class="caveat-small">Seguimiento · Convergencia · Campo visual</span><span class="brand">carlotalopezperedo.es</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE 6: AUDITIVO + NEUROMOTOR -->
+<div class="page pb">
+  <div class="blob-tr blob-verde"></div>
+  <div class="blob-bl blob-acento"></div>
+  <div class="content">
+    <header class="header">
+      <div class="header-left">
+        <img class="logo" src="https://carlotalopezperedo.es/wp-content/uploads/2019/04/cropped-Logo-PNG.png" alt="CLP">
+        <div class="header-title"><h1>Neuroeducación en Acción</h1><h2>Superpoderes para el Aula · CTIF Madrid</h2></div>
+      </div>
+      <div class="header-badge verde"><span class="badge-num">👂</span><span class="badge-label">Auditivo</span></div>
+    </header>
+
+    <div class="bloque">
+      <div class="section-title"><div class="section-icon verde">👂</div><h3><span class="hl-verde">Sistema Auditivo</span> · Discriminación · Ritmo · Memoria</h3></div>
+      <table class="ex-table verde">
+        <thead><tr><th style="width:28%">Ejercicio</th><th style="width:45%">Cómo hacerlo</th><th style="width:27%">Tiempo · Curso</th></tr></thead>
+        <tbody>
+          <tr><td>🥁 Eco de Ritmo</td><td>La maestra da un ritmo (palmas/golpes). Los niños repiten exactamente. 2→7 beats.</td><td><span class="curso-badge verde">Todos</span> 3–5 min</td></tr>
+          <tr><td>🦻 ¿De Dónde Viene?</td><td>Con ojos cerrados, señalar el origen de un sonido en el aula.</td><td><span class="curso-badge verde">3 años–4º</span> 3 min</td></tr>
+          <tr><td>🔊 Silencio Activo</td><td>Ojos cerrados, escuchar 60 seg. ¿Cuántos sonidos? ¿Cerca/lejos?</td><td><span class="curso-badge verde">P4–6º</span> 2–3 min</td></tr>
+          <tr><td>🎵 Vocal Vibrante</td><td>Emitir vocales largas en grupo. Mano en pecho para sentir resonancia.</td><td><span class="curso-badge verde">Todos</span> 3 min</td></tr>
+          <tr><td>🎭 Voz de Detective</td><td>Adivinar quién habla con voz cambiada (tono/velocidad/acento).</td><td><span class="curso-badge verde">P5–5º</span> 4 min</td></tr>
+          <tr><td>🎶 Stop Sonoro</td><td>Moverse con la música. Parar cuando para. Variante: parar solo ante señal específica.</td><td><span class="curso-badge verde">3 años–3º</span> 3–4 min</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="divider verde">
+
+    <div class="bloque">
+      <div class="section-title"><div class="section-icon mint">🔗</div><h3><span class="hl-verde">Integración Neuromotora</span> · Línea media · Coordinación bilateral</h3></div>
+      <table class="ex-table verde">
+        <thead><tr><th style="width:28%">Ejercicio</th><th style="width:45%">Cómo hacerlo</th><th style="width:27%">Tiempo · Curso</th></tr></thead>
+        <tbody>
+          <tr><td>🕷️ Marcha Cruzada Lenta</td><td>Codo-rodilla contrarios, alternando muy lento (20 rep). Clave: la LENTITUD.</td><td><span class="curso-badge verde">Todos</span> 2–3 min</td></tr>
+          <tr><td>🐻 Caminar de Oso</td><td>A cuatro patas (manos y pies, no rodillas). Mano/pie contrarios. Atrás/lateral.</td><td><span class="curso-badge verde">3 años–3º</span> 3 min</td></tr>
+          <tr><td>✂️ Tijeras</td><td>De pie, piernas juntas → saltar abriendo y cerrando piernas alternativamente (como unas tijeras). 20 rep. Variante: sentado, piernas extendidas que se cruzan.</td><td><span class="curso-badge verde">P4–4º</span> 1–2 min</td></tr>
+          <tr><td>🌀 Molino de Brazos</td><td>De pie, brazos extendidos a los lados → girar un brazo hacia delante y el otro hacia atrás al mismo tiempo (como aspas de molino). 15 rep. lentas. Luego combinar con Tijeras.</td><td><span class="curso-badge verde">P4–4º</span> 1–2 min</td></tr>
+          <tr><td>🎺 Ritmo Corporal</td><td>Secuencia: palmas/muslos/rodillas/hombros. Aprender → ritmo → acelerando.</td><td><span class="curso-badge verde">2º–6º</span> 4–5 min</td></tr>
+          <tr><td>🌈 Ocho en el Aire</td><td>Pulgar dibuja ∞. 10 rep mano derecha, 10 izquierda, 10 ambas juntas.</td><td><span class="curso-badge verde">P5–6º</span> 2–3 min</td></tr>
+          <tr><td>🦎 Gateo Cruzado Retrógrado</td><td>Gateo cruzado hacia atrás. Activa cerebelo y planificación anticipatoria.</td><td><span class="curso-badge verde">1º–6º</span> 3 min</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="divider verde">
+
+    <div class="obs-plan-grid">
+      <div class="obs-box verde-border">
+        <div class="obs-box-title verde">🔍 Señales de alerta</div>
+        <div style="font-size:7pt;color:#666;line-height:1.5;">
+          ☐ Dificultad para seguir instrucciones verbales<br>
+          ☐ Distracción constante con ruidos de fondo<br>
+          ☐ Dificultad para cruzar la línea media con el brazo<br>
+          ☐ Usa siempre el mismo lado para todo<br>
+          ☐ Coordinación visomotora pobre al escribir
+        </div>
+      </div>
+      <div class="obs-box verde-border">
+        <div class="obs-box-title verde">✍️ Reflexión semanal</div>
+        <div class="write-line"></div><div class="write-line"></div>
+        <div class="write-label" style="margin-top:5px">🔧 Qué ajustar</div>
+        <div class="write-line"></div><div class="write-line"></div>
+      </div>
+    </div>
+
+    <div class="footer"><span>👂 Auditivo · 🔗 Neuromotor</span><span class="caveat-small">Ritmo · Línea media · Bilateral</span><span class="brand">carlotalopezperedo.es</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE 7: BRAIN GYM -->
+<div class="page pb">
+  <div class="blob-tr blob-rosa" style="opacity:0.15;"></div>
+  <div class="blob-bl blob-acento" style="opacity:0.12;"></div>
+  <div class="zap" style="top:14mm;right:13mm;">
+    <svg viewBox="0 0 80 80"><polygon points="40,4 47,30 72,25 55,45 70,68 40,53 10,68 25,45 8,25 33,30" fill="#FFD700" stroke="white" stroke-width="2"/><text x="40" y="47" text-anchor="middle" font-family="Caveat" font-size="14" fill="#2d2d2d" font-weight="700">PACE</text></svg>
+  </div>
+  <div class="content">
+    <header class="header">
+      <div class="header-left">
+        <img class="logo" src="https://carlotalopezperedo.es/wp-content/uploads/2019/04/cropped-Logo-PNG.png" alt="CLP">
+        <div class="header-title"><h1>Neuroeducación en Acción</h1><h2>Superpoderes para el Aula · CTIF Madrid</h2></div>
+      </div>
+      <div class="header-badge rosa"><span class="badge-num">✨</span><span class="badge-label">Brain Gym®</span></div>
+    </header>
+
+    <div class="bloque">
+      <div class="section-title"><div class="section-icon rosa">✨</div><h3><span class="hl-rosa">Brain Gym®</span> · Paul y Gail Dennison · 26 movimientos</h3></div>
+
+      <div style="font-size:7.5pt;font-weight:600;color:var(--acento);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">⚡ PACE — Rutina Diaria (4–5 min) · Hacer SIEMPRE en este orden</div>
+      <div class="pace-strip">
+        <div class="pace-step p-water"><span class="p-icon">🔗</span><span class="p-letter" style="color:#2196F3;">P</span><span class="p-name" style="color:#2196F3;">Positivo</span><div class="p-move">Ganchos de Cook<br>Brazos y piernas cruzados</div></div>
+        <div class="pace-step p-brain"><span class="p-icon">🕷️</span><span class="p-letter" style="color:var(--acento);">A</span><span class="p-name" style="color:var(--acento);">Activo</span><div class="p-move">Marcha Cruzada<br>Codo-rodilla contrarios</div></div>
+        <div class="pace-step p-clear"><span class="p-icon">🌐</span><span class="p-letter" style="color:var(--verde);">C</span><span class="p-name" style="color:var(--verde);">Claro</span><div class="p-move">Botones del Cerebro<br>Esternón + ombligo</div></div>
+        <div class="pace-step p-energy"><span class="p-icon">💧</span><span class="p-letter" style="color:var(--rosa);">E</span><span class="p-name" style="color:var(--rosa);">Energético</span><div class="p-move">Agua · Beber antes<br>de cada sesión</div></div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="bloque">
+      <div class="section-title"><div class="section-icon rosa">🔠</div><h3>Movimientos principales · Referencia rápida</h3></div>
+      <div class="bg-grid">
+        <div class="bg-card"><div class="bg-title">🐘 El Elefante <span>Escucha · Lectura</span></div><p>Oreja al hombro, brazo como trompa, dibujar ochos ∞. 5 rep. cada lado.</p></div>
+        <div class="bg-card"><div class="bg-title">∞ Ocho Perezoso <span>Escritura · Línea media</span></div><p>Pulgar extendido dibuja ∞ en el aire. 10 rep. por mano, luego ambas.</p></div>
+        <div class="bg-card"><div class="bg-title">🎧 Gorro de Pensar <span>Escucha · Concentración</span></div><p>Desdoblar el borde externo de las orejas de arriba hacia abajo. 3 veces.</p></div>
+        <div class="bg-card"><div class="bg-title">✅ Puntos Positivos <span>Estrés · Exámenes</span></div><p>Yemas en frente (entre ceja y cabello). Visualizar positivo. 1–2 min.</p></div>
+        <div class="bg-card"><div class="bg-title">🌊 Rodar el Cuello <span>Lectura · Fluidez</span></div><p>Cabeza al pecho, rodar lento de lado a lado. 5 repeticiones completas.</p></div>
+        <div class="bg-card"><div class="bg-title">✏️ Doble Garabato <span>Escritura bilateral</span></div><p>Un lápiz en cada mano. Dibujar formas simétricas a la vez. 2–3 min.</p></div>
+        <div class="bg-card"><div class="bg-title">😮 Bostezo Energético <span>Voz · Visión</span></div><p>Masajear mandíbula, abrir boca, emitir sonido grave al cerrar. 3–5 veces.</p></div>
+        <div class="bg-card"><div class="bg-title">🔠 Alfabeto en 8 <span>Dislexia · Lateralidad</span></div><p>Letras integradas en el ocho. Especial b/d · p/q. Primero en aire, luego papel.</p></div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="bloque">
+      <div class="section-title"><div class="section-icon rosa">📋</div><h3>Brain Gym esta semana en mi aula</h3></div>
+      <table class="ex-table rosa">
+        <thead><tr><th>Movimiento</th><th>Cuándo lo uso</th><th>Reacción del grupo</th></tr></thead>
+        <tbody>
+          <tr><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer"><span>✨ Brain Gym® · Paul y Gail Dennison</span><span class="caveat-small">26 movimientos · PACE diario</span><span class="brand">carlotalopezperedo.es</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE 8: SECUENCIA PRIMARIA 1er + 2º CICLO -->
+<div class="page pb">
+  <div class="blob-tr blob-acento" style="opacity:0.12;"></div>
+  <div class="blob-bl blob-verde" style="opacity:0.10;"></div>
+  <div class="content">
+    <header class="header">
+      <div class="header-left">
+        <img class="logo" src="https://carlotalopezperedo.es/wp-content/uploads/2019/04/cropped-Logo-PNG.png" alt="CLP">
+        <div class="header-title"><h1>Neuroeducación en Acción</h1><h2>Superpoderes para el Aula · CTIF Madrid</h2></div>
+      </div>
+      <div class="header-badge"><span class="badge-num">📅</span><span class="badge-label">Primaria</span></div>
+    </header>
+
+    <div class="section-title">
+      <div class="section-icon acento">🎯</div>
+      <h3><span class="hl-acento">Secuencia de Primaria</span> · Progresión por ciclos</h3>
+    </div>
+
+    <!-- 1er Ciclo -->
+    <div class="cycle-card" style="margin-bottom:5px;">
+      <div class="cycle-title">
+        <span class="ct-badge">1er Ciclo</span>
+        <span style="font-size:9pt;color:#666;">1º–2º · 6–8 años · Maduración sensoriomotora básica</span>
+      </div>
+      <div class="prog-strip" style="margin-bottom:5px;">
+        <div class="prog-step"><span class="ps-label">Foco principal</span>Vestibular + Propioceptivo</div>
+        <div class="prog-step"><span class="ps-label">Formato</span>Juego dirigido, lúdico, imitación</div>
+        <div class="prog-step"><span class="ps-label">Liderazgo</span>Maestra siempre al frente</div>
+        <div class="prog-step"><span class="ps-label">Duración</span>5–7 min · 2–3 ej/día</div>
+      </div>
+      <table class="ex-table" style="font-size:7.5pt;margin-bottom:0;">
+        <thead><tr><th>Sistema</th><th>Ejercicios clave 1er Ciclo</th><th>Momento ideal</th></tr></thead>
+        <tbody>
+          <tr><td>🌀 Vestibular</td><td>Reptil Despierto · Saltos de Rana · Equilibrista en Línea (básico)</td><td>Entrada mañana</td></tr>
+          <tr><td>💪 Propioceptivo</td><td>Empujar la Pared · Abrazo de Oso · Amasado de Plastilina · Sentadilla Ninja</td><td>Antes de escribir</td></tr>
+          <tr><td>🤚 Táctil</td><td>Bandeja Sensorial (arena/arroz) · Masaje de Manos · Pintura con Dedos</td><td>Taller creativo</td></tr>
+          <tr><td>✨ Brain Gym</td><td>PACE completo · Ocho Perezoso · Gorro de Pensar · Bostezo Energético</td><td>Post-recreo</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="divider verde">
+
+    <!-- 2º Ciclo -->
+    <div class="cycle-card verde" style="margin-bottom:0;">
+      <div class="cycle-title">
+        <span class="ct-badge verde">2º Ciclo</span>
+        <span style="font-size:9pt;color:#666;">3º–4º · 8–10 años · Consolidación y trabajo en pareja</span>
+      </div>
+      <div class="prog-strip" style="margin-bottom:5px;">
+        <div class="prog-step verde"><span class="ps-label verde">Foco principal</span>Visual + Auditivo + Bilateral</div>
+        <div class="prog-step verde"><span class="ps-label verde">Formato</span>Pareja/pequeño grupo, semi-autónomo</div>
+        <div class="prog-step verde"><span class="ps-label verde">Liderazgo</span>Un alumno puede guiar el grupo</div>
+        <div class="prog-step verde"><span class="ps-label verde">Duración</span>5–6 min · 3 ej/día</div>
+      </div>
+      <table class="ex-table verde" style="font-size:7.5pt;margin-bottom:0;">
+        <thead><tr><th>Sistema</th><th>Ejercicios clave 2º Ciclo</th><th>Variante de dificultad</th></tr></thead>
+        <tbody>
+          <tr><td>👁️ Visual</td><td>El Lápiz Bailarín · Lejos-Cerca · Saccades de Número · Escaneado Visual</td><td>Añadir tarea verbal simultánea</td></tr>
+          <tr><td>👂 Auditivo</td><td>Eco de Ritmo (6–7 beats) · Silencio Activo · Voz de Detective</td><td>Ritmo con contenido académico</td></tr>
+          <tr><td>🔗 Neuromotor</td><td>Tijeras + Molino de Brazos · Ritmo Corporal · Marcha Cruzada Lenta · Ocho en el Aire</td><td>Combinar dos movimientos a la vez</td></tr>
+          <tr><td>✨ Brain Gym</td><td>El Elefante · Doble Garabato · Rodar el Cuello · Alfabeto en 8 básico</td><td>Doble Garabato con figuras geométricas</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer"><span>📅 Secuencia Primaria · 1er y 2º Ciclo</span><span class="caveat-small">Progresión sensoriomotora</span><span class="brand">carlotalopezperedo.es</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE 9: 3er CICLO (EXPANDIDO) -->
+<div class="page pb">
+  <div class="blob-tr blob-rosa" style="opacity:0.18;width:100px;height:100px;"></div>
+  <div class="blob-bl blob-verde" style="opacity:0.12;"></div>
+  <div class="zap" style="bottom:18mm;right:10mm;width:48px;height:48px;">
+    <svg viewBox="0 0 80 80"><polygon points="40,4 47,30 72,25 55,45 70,68 40,53 10,68 25,45 8,25 33,30" fill="#eb177e" stroke="white" stroke-width="2"/><text x="40" y="47" text-anchor="middle" font-family="Caveat" font-size="12" fill="white" font-weight="700">5º–6º</text></svg>
+  </div>
+  <div class="content">
+    <header class="header">
+      <div class="header-left">
+        <img class="logo" src="https://carlotalopezperedo.es/wp-content/uploads/2019/04/cropped-Logo-PNG.png" alt="CLP">
+        <div class="header-title"><h1>Neuroeducación en Acción</h1><h2>Superpoderes para el Aula · CTIF Madrid</h2></div>
+      </div>
+      <div class="header-badge rosa"><span class="badge-num">🚀</span><span class="badge-label">3er Ciclo</span></div>
+    </header>
+
+    <div class="section-title">
+      <div class="section-icon rosa">🚀</div>
+      <h3><span class="hl-rosa">3er Ciclo · 5º–6º Primaria</span> · 10–12 años · Metacognición y autorregulación</h3>
+    </div>
+
+    <div class="cycle-card rosa" style="margin-bottom:5px;">
+      <div class="prog-strip">
+        <div class="prog-step rosa"><span class="ps-label rosa">Foco</span>Neuromotor + FE + Metacognición</div>
+        <div class="prog-step rosa"><span class="ps-label rosa">Formato</span>Autónomo, liderazgo entre iguales</div>
+        <div class="prog-step rosa"><span class="ps-label rosa">Reflexión</span>Alumno analiza su propia respuesta</div>
+        <div class="prog-step rosa"><span class="ps-label rosa">Duración</span>5–8 min · 3–4 ej/día</div>
+      </div>
+    </div>
+
+    <!-- Doble tarea -->
+    <div class="bloque" style="margin-bottom:4px;">
+      <div class="section-title" style="margin-bottom:3px;">
+        <div class="section-icon rosa">⚙️</div>
+        <h3 style="font-size:9.5pt;">Ejercicios con <span class="hl-rosa">Doble Tarea</span> · Motor + Cognitivo simultáneo</h3>
+      </div>
+      <table class="ex-table rosa" style="font-size:7.5pt;margin-bottom:0;">
+        <thead><tr><th style="width:30%">Ejercicio base</th><th style="width:42%">Cómo añadir la doble tarea</th><th style="width:28%">Conexión con FFEE</th></tr></thead>
+        <tbody>
+          <tr><td>🦩 Flamenco + Reto Cognitivo</td><td>Equilibrio monopodal mientras: recita tabla del 7 / deletrea palabras difíciles / responde preguntas de clase</td><td>Inhibición + Memoria de trabajo</td></tr>
+          <tr><td>🕷️ Marcha Cruzada + Matemáticas</td><td>20 rep. cruzadas muy lentas mientras la clase hace cálculo mental en voz alta. El movimiento no puede parar.</td><td>Atención dividida + Flexibilidad</td></tr>
+          <tr><td>💪 Isométricos en Silla + Lectura</td><td>Mantener presión palmas-rodillas 30 seg mientras leen en silencio. Comparar comprensión con/sin movimiento.</td><td>Regulación del arousal + Atención</td></tr>
+          <tr><td>🌈 Ocho en el Aire + Dictado</td><td>Dibujar ∞ con brazo extendido mientras escuchan. Parar para anotar. Activar antes de escritura compleja.</td><td>Integración bilateral + Planificación</td></tr>
+          <tr><td>🌀 Ola de Columna + Debate</td><td>El grupo hace ola de columna sentado. Cuando la ola te llega, dices tu argumento. Ritmo colectivo.</td><td>Inhibición de respuesta + Turnos</td></tr>
+          <tr><td>✏️ Doble Garabato Académico</td><td>Dos lápices: dibujar simultáneamente ambos lados de una figura geométrica / mapa / diagrama.</td><td>Coordinación bilateral + Planificación espacial</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Protocolo de autorregulación -->
+    <div class="auto-card">
+      <div class="auto-card-title">🧠 Protocolo de Autorregulación Sensorial · El alumno lo lidera</div>
+      <div class="auto-steps">
+        <div class="auto-step">
+          <div class="as-num">1</div>
+          <div class="as-title">DETECTO</div>
+          <div class="as-body">¿Estoy disperso, tenso, o con demasiada energía?</div>
+        </div>
+        <div class="auto-step">
+          <div class="as-num">2</div>
+          <div class="as-title">ELIJO</div>
+          <div class="as-body">Elijo un ejercicio del banco según mi estado</div>
+        </div>
+        <div class="auto-step">
+          <div class="as-num">3</div>
+          <div class="as-title">ACTIVO</div>
+          <div class="as-body">Lo hago en silencio o lo propongo al grupo</div>
+        </div>
+        <div class="auto-step">
+          <div class="as-num">4</div>
+          <div class="as-title">REGISTRO</div>
+          <div class="as-body">¿Cómo me quedé? ¿Funcionó?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer"><span>🚀 3er Ciclo Primaria · 5º–6º</span><span class="caveat-small">Doble tarea · Metacognición · Liderazgo</span><span class="brand">carlotalopezperedo.es</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE 10: 3er CICLO continuación -->
+<div class="page pb">
+  <div class="blob-tr blob-acento" style="opacity:0.12;"></div>
+  <div class="blob-bl blob-rosa" style="opacity:0.12;"></div>
+  <div class="content">
+    <header class="header">
+      <div class="header-left">
+        <img class="logo" src="https://carlotalopezperedo.es/wp-content/uploads/2019/04/cropped-Logo-PNG.png" alt="CLP">
+        <div class="header-title"><h1>Neuroeducación en Acción</h1><h2>Superpoderes para el Aula · CTIF Madrid</h2></div>
+      </div>
+      <div class="header-badge rosa"><span class="badge-num">🚀</span><span class="badge-label">3er Ciclo ②</span></div>
+    </header>
+
+    <div class="section-title">
+      <div class="section-icon rosa">📐</div>
+      <h3><span class="hl-rosa">3er Ciclo</span> · Progresiones avanzadas por sistema sensorial</h3>
+    </div>
+
+    <!-- progresiones avanzadas -->
+    <table class="ex-table rosa" style="font-size:7.5pt;margin-bottom:5px;">
+      <thead><tr><th style="width:18%">Sistema</th><th style="width:26%">Ejercicio base (1er Ciclo)</th><th style="width:30%">Versión avanzada 5º–6º</th><th style="width:26%">Por qué funciona en esta edad</th></tr></thead>
+      <tbody>
+        <tr><td>🌀 Vestibular</td><td>Equilibrista en Línea</td><td>Equilibrio con ojos cerrados + tarea verbal + cambio de dirección sin previo aviso</td><td>El SNC puede gestionar mayor incertidumbre vestibular a los 10–12 años</td></tr>
+        <tr><td>💪 Propioceptivo</td><td>Sentadilla Ninja</td><td>Circuito de 4 estaciones: sentadilla lenta · pared isométrica · silla push-up · plank 20 seg. Cronometrado.</td><td>Mielinización más completa: pueden sostener esfuerzo propioceptivo más largo</td></tr>
+        <tr><td>👁️ Visual</td><td>Lejos–Cerca</td><td>Palming 90 seg + visualización guiada de lo que van a escribir/resolver antes de empezar. Saccades con texto real.</td><td>La corteza visual ya soporta anticipación y planificación visual compleja</td></tr>
+        <tr><td>👂 Auditivo</td><td>Eco de Ritmo</td><td>Silencio Activo Metacognitivo: 2 min de escucha consciente + registro escrito de pensamientos durante el silencio</td><td>Corteza prefrontal disponible para monitorear el propio estado atencional</td></tr>
+        <tr><td>🔗 Neuromotor</td><td>Marcha Cruzada</td><td>Gateo Cruzado Retrógrado + Ritmo Corporal (secuencia de 8 pasos memorizada). Diseñan su propia secuencia.</td><td>Pueden planificar y automatizar patrones motores complejos nuevos</td></tr>
+        <tr><td>✨ Brain Gym</td><td>Ocho Perezoso</td><td>Alfabeto en 8 con palabras clave del temario · Doble Garabato con figuras de Geografía o Geometría · PACE autoliderado</td><td>Integran el movimiento con contenido académico real y complejo</td></tr>
+      </tbody>
+    </table>
+
+    <hr class="divider">
+
+    <!-- trimestral 3er ciclo -->
+    <div class="section-title" style="margin-bottom:3px;">
+      <div class="section-icon rosa">📅</div>
+      <h3>Progresión trimestral · 3er Ciclo (5º–6º)</h3>
+    </div>
+    <table class="ex-table rosa" style="font-size:7.5pt;margin-bottom:5px;">
+      <thead><tr><th style="width:22%">Trimestre</th><th style="width:25%">Foco sensorial</th><th style="width:53%">Ejercicios clave + novedad de ciclo</th></tr></thead>
+      <tbody>
+        <tr><td>1er Trim. · Sept–Dic</td><td>Vestibular + Propioceptivo + FE básicas</td><td>Flamenco+Reto Cognitivo · Circuito Isométrico Cronometrado · PACE autoliderado · Establecer el "banco de autorregulación" del aula</td></tr>
+        <tr><td>2º Trim. · Ene–Mar</td><td>Visual + Auditivo + Doble tarea</td><td>Saccades con texto real · Palming + visualización pre-tarea · Silencio Activo Metacognitivo · Marcha Cruzada + cálculo mental · El Elefante con vocabulario de la asignatura</td></tr>
+        <tr><td>3er Trim. · Abr–Jun</td><td>Integración + Autonomía total</td><td>Diseño de rutina propia por grupos · Gateo Cruzado Retrógrado · Ritmo Corporal de 8 pasos · Doble Garabato con mapas/geometría · Los alumnos enseñan a los de 3er curso</td></tr>
+      </tbody>
+    </table>
+
+    <hr class="divider">
+
+    <!-- meta-reflexión -->
+    <div class="section-title" style="margin-bottom:3px;">
+      <div class="section-icon rosa">🪞</div>
+      <h3>Reflexión metacognitiva semanal · Cuaderno del alumno</h3>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;">
+      <div style="border:1.5px solid var(--rosa-claro);border-radius:7px;padding:6px;">
+        <div style="font-size:7pt;font-weight:700;color:var(--rosa);margin-bottom:4px;">🎯 Esta semana probé</div>
+        <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+      </div>
+      <div style="border:1.5px solid var(--rosa-claro);border-radius:7px;padding:6px;">
+        <div style="font-size:7pt;font-weight:700;color:var(--rosa);margin-bottom:4px;">🔍 Lo que noté en mí</div>
+        <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+      </div>
+      <div style="border:1.5px solid var(--rosa-claro);border-radius:7px;padding:6px;">
+        <div style="font-size:7pt;font-weight:700;color:var(--rosa);margin-bottom:4px;">💡 Para la semana que viene</div>
+        <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+      </div>
+    </div>
+
+    <div class="footer"><span>🚀 3er Ciclo Primaria · Progresiones avanzadas</span><span class="caveat-small">Autonomía · Metacognición · Integración</span><span class="brand">carlotalopezperedo.es</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE 11: CALENDARIO MENSUAL -->
+<div class="page pb">
+  <div class="blob-tr blob-acento" style="opacity:0.10;"></div>
+  <div class="blob-bl blob-mint" style="opacity:0.12;"></div>
+  <div class="content">
+    <header class="header">
+      <div class="header-left">
+        <img class="logo" src="https://carlotalopezperedo.es/wp-content/uploads/2019/04/cropped-Logo-PNG.png" alt="CLP">
+        <div class="header-title"><h1>Neuroeducación en Acción</h1><h2>Superpoderes para el Aula · CTIF Madrid</h2></div>
+      </div>
+      <div class="header-badge"><span class="badge-num">📅</span><span class="badge-label">Calendario</span></div>
+    </header>
+
+    <div class="section-title">
+      <div class="section-icon acento">📅</div>
+      <h3><span class="hl-acento">Calendario Mensual</span> · Septiembre–Junio · Progresión sensorial</h3>
+    </div>
+
+    <table class="cal-table" style="font-size:7.5pt;">
+      <thead><tr><th>Mes</th><th>Infantil + 1er Ciclo</th><th>2º Ciclo (3º–4º)</th><th>3er Ciclo (5º–6º)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="mes">Sept</td>
+          <td>🌀 Paseo de Personajes<br>💪 Empujar Pared · Abrazo de Oso<br>✨ PACE básico</td>
+          <td>🌀 Equilibrista en Línea<br>💪 Sentadilla Ninja<br>✨ PACE + Puntos Positivos</td>
+          <td>🌀 Flamenco básico<br>💪 Circuito isométrico<br>✨ PACE autoliderado · Crear "banco sensorial"</td>
+        </tr>
+        <tr>
+          <td class="mes">Oct</td>
+          <td>🤚 Bandeja sensorial<br>🌀 Rolado de Tronco<br>✨ Ganchos de Cook</td>
+          <td>👁️ El Lápiz Bailarín<br>🤚 Escritura en Espalda<br>✨ Ocho Perezoso</td>
+          <td>👁️ Saccades + tarea verbal<br>💪 Isométricos en Silla + lectura<br>✨ El Elefante + vocab. asignatura</td>
+        </tr>
+        <tr>
+          <td class="mes">Nov</td>
+          <td>💪 Plastilina · Mochila Pesada<br>🤚 Pintura con dedos<br>👂 Eco de Ritmo sencillo</td>
+          <td>👂 Eco de Ritmo (6 beats)<br>🔗 Tijeras + Molino de Brazos<br>✨ El Elefante · Rodar el Cuello</td>
+          <td>👂 Silencio Activo Metacognitivo<br>🔗 Marcha Cruzada + cálculo<br>✨ Doble Garabato geométrico</td>
+        </tr>
+        <tr>
+          <td class="mes">Dic</td>
+          <td>🔗 Reptil Despierto · Gateo<br>✨ Bostezo Energético<br>💪 Burrito/Hot Dog</td>
+          <td>🔗 Ritmo Corporal (4 pasos)<br>✨ Alfabeto en 8 básico<br>👁️ Lejos-Cerca</td>
+          <td>🔗 Gateo Cruzado Retrógrado<br>🌀 Flamenco + tabla/vocabulario<br>✨ Alfabeto en 8 con temario</td>
+        </tr>
+        <tr>
+          <td class="mes">Ene</td>
+          <td>👁️ Lápiz Bailarín suave<br>🌀 Saltos de Rana · Montaña<br>✨ Ocho Perezoso en aire</td>
+          <td>👁️ Convergencia del Pulgar<br>🌀 Montaña y Valle<br>✨ Doble Garabato libre</td>
+          <td>👁️ Palming + visualización pre-tarea<br>🌀 Ola de Columna + debate<br>✨ Doble Garabato con mapas</td>
+        </tr>
+        <tr>
+          <td class="mes">Feb</td>
+          <td>👂 ¿De Dónde Viene? · Stop Sonoro<br>🤚 Escritura en Espalda<br>✨ El Elefante</td>
+          <td>👂 Voz de Detective<br>🔗 Ocho en el Aire<br>✨ PACE completo autónomo</td>
+          <td>👂 Ritmo con contenido académico<br>🔗 Marcha Cruzada + dictado<br>✨ PACE con alumno líder</td>
+        </tr>
+        <tr>
+          <td class="mes">Mar</td>
+          <td>🔗 Caminar de Oso · Tijeras<br>✨ PACE completo ritual diario<br>💪 Isométricos básicos</td>
+          <td>🔗 Ritmo Corporal + variaciones<br>✨ PACE diario autoliderado<br>💪 Isométricos + lectura simultánea</td>
+          <td>🔗 Ritmo Corporal 8 pasos<br>💪 Circuito + cronómetro<br>✨ PACE + diseño de rutina propia</td>
+        </tr>
+        <tr>
+          <td class="mes">Abr</td>
+          <td>👁️ Palming · Lejos-Cerca<br>🌀 Montaña y Valle<br>✨ Doble Garabato básico</td>
+          <td>👁️ Escaneado Visual<br>🌀 Ola de Columna<br>✨ Doble Garabato libre</td>
+          <td>🔗 Diseño rutina grupal<br>👁️ Saccades con texto real<br>✨ Doble Garabato temario Geo/Mat</td>
+        </tr>
+        <tr>
+          <td class="mes">May</td>
+          <td>Circuito multisensorial (3 est.)<br>👂 Vocal Vibrante · Silencio<br>✨ Mecedera + Puntos Positivos</td>
+          <td>Circuito multisensorial (4 est.)<br>🌀 Vestibular + Visual combinado<br>✨ PACE + Alfabeto en 8 asignatura</td>
+          <td>Circuito multisensorial (5 est.)<br>Doble tarea compleja integrada<br>✨ Preparar rutina para enseñar a 3º</td>
+        </tr>
+        <tr>
+          <td class="mes">Jun</td>
+          <td>🎖️ Elegir 3 favoritos del año<br>✨ PACE repaso completo<br>Niños lideran con la maestra</td>
+          <td>🎖️ Elegir 5 favoritos del año<br>Enseñar a 1er Ciclo<br>✨ Reflexión final de grupo</td>
+          <td>🎖️ Los alumnos diseñan y enseñan<br>Protocolo de autorregulación propio<br>✨ Evaluación reflexiva individual</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="footer"><span>📅 Calendario Mensual · Sept–Jun</span><span class="caveat-small">Progresión sensoriomotora anual</span><span class="brand">carlotalopezperedo.es</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE 12: EDUCACIÓN ESPECIAL -->
+<div class="page pb">
+  <div class="blob-tr blob-verde" style="opacity:0.12;"></div>
+  <div class="blob-bl blob-rosa" style="opacity:0.10;"></div>
+  <div class="content">
+    <header class="header">
+      <div class="header-left">
+        <img class="logo" src="https://carlotalopezperedo.es/wp-content/uploads/2019/04/cropped-Logo-PNG.png" alt="CLP">
+        <div class="header-title"><h1>Neuroeducación en Acción</h1><h2>Superpoderes para el Aula · CTIF Madrid</h2></div>
+      </div>
+      <div class="header-badge verde"><span class="badge-num">♿</span><span class="badge-label">Ed. Especial</span></div>
+    </header>
+
+    <div class="section-title">
+      <div class="section-icon verde">♿</div>
+      <h3><span class="hl-verde">Educación Especial</span> · Adaptaciones por perfil sensorial</h3>
+    </div>
+
+    <div class="sped-grid">
+      <div class="sped-card">
+        <div class="sped-header" style="background:var(--verde);">
+          <div class="sped-code">TEA</div>
+          <div class="sped-name">Trastorno del Espectro Autista · Perfil sensorial variable</div>
+        </div>
+        <div class="sped-body">
+          <div class="do-label">✅ Hacer</div>
+          <ul>
+            <li>Empujar la Pared — heavy work, regulación rápida</li>
+            <li>Abrazo de Oso propio — con consentimiento siempre</li>
+            <li>Presión profunda antes que táctil ligero</li>
+            <li>PACE en rutina fija, misma hora y lugar</li>
+            <li>Bandeja sensorial — exploración autónoma</li>
+          </ul>
+          <div class="watch-label">⚠️ Ojo con</div>
+          <p>Táctil ligero inesperado · Ruidos fuertes repentinos · Cambios de rutina sin aviso previo</p>
+        </div>
+      </div>
+      <div class="sped-card">
+        <div class="sped-header" style="background:var(--acento);">
+          <div class="sped-code">TDAH</div>
+          <div class="sped-name">Atención e Hiperactividad · Busca input intenso</div>
+        </div>
+        <div class="sped-body">
+          <div class="do-label">✅ Hacer</div>
+          <ul>
+            <li>Sentadilla Ninja + Pared — antes de tarea de atención</li>
+            <li>Isométricos en Silla — input sin moverse</li>
+            <li>Marcha Cruzada Lenta — activa PFC</li>
+            <li>Breaks de 2 min cada 20 min de trabajo</li>
+            <li>Eco de Ritmo para transiciones</li>
+          </ul>
+          <div class="watch-label">⚠️ Ojo con</div>
+          <p>El movimiento va <strong>antes</strong> de la tarea, no como castigo. No usar activación post-error.</p>
+        </div>
+      </div>
+      <div class="sped-card">
+        <div class="sped-header" style="background:#9b59b6;">
+          <div class="sped-code">DIS</div>
+          <div class="sped-name">Dislexia · Procesamiento auditivo y visual</div>
+        </div>
+        <div class="sped-body">
+          <div class="do-label">✅ Hacer</div>
+          <ul>
+            <li>Saccades de Número — entrenar saltos oculares</li>
+            <li>Eco de Ritmo — memoria auditiva secuencial</li>
+            <li>Alfabeto en 8 (Brain Gym) b/d · p/q</li>
+            <li>Convergencia del Pulgar antes de leer</li>
+            <li>Palming antes de lectura compleja</li>
+          </ul>
+          <div class="watch-label">⚠️ Ojo con</div>
+          <p>La dislexia no es problema visual. Los ejercicios ayudan a eficiencia perceptiva, no remedian el déficit fonológico.</p>
+        </div>
+      </div>
+      <div class="sped-card">
+        <div class="sped-header" style="background:#e67e22;">
+          <div class="sped-code">DCD</div>
+          <div class="sped-name">Trastorno de Coordinación · Dispraxia</div>
+        </div>
+        <div class="sped-body">
+          <div class="do-label">✅ Hacer</div>
+          <ul>
+            <li>Caminar de Oso — patrón cuadrúpedo base</li>
+            <li>Reptil Despierto — patrón cruzado primitivo</li>
+            <li>Plastilina resistente — integración táctil-motora</li>
+            <li>Marcha Cruzada muy lenta — 30+ reps</li>
+            <li>Ritmo Corporal simple → ir añadiendo pasos</li>
+          </ul>
+          <div class="watch-label">⚠️ Ojo con</div>
+          <p>Evitar exposición de torpeza en público. Diseñar para participación universal desde el primer día.</p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider verde">
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+      <div class="alerts-box verde">
+        <div class="alerts-title verde">🔍 Hipersensibilidad Sensorial (HS+)</div>
+        <p style="font-size:7.5pt;line-height:1.5;"><strong>Hacer:</strong> Presión profunda ANTES que táctil ligero · Abrazo de Oso propio · Ganchos de Cook<br><strong>Clave:</strong> PREDICIBILIDAD + CONTROL. "¿Te apetece probar?" siempre.</p>
+      </div>
+      <div class="alerts-box">
+        <div class="alerts-title">🔍 Hiposensibilidad / Búsqueda Sensorial (HS–)</div>
+        <p style="font-size:7.5pt;line-height:1.5;"><strong>Hacer:</strong> Burrito/Hot Dog · Mochila Pesada · Saltos de Rana + Sentadilla<br><strong>Clave:</strong> Los comportamientos buscadores NO son mala conducta. Dar inputs antes de que los busquen.</p>
+      </div>
+    </div>
+
+    <div class="meta-card" style="margin-top:5px;">
+      <strong>⚠️ Nota importante:</strong> Estos ejercicios son herramientas educativas, no terapia clínica. Ante dudas específicas de un alumno, coordinar con terapeuta ocupacional, logopeda, neuropediatra o psicólogo educativo.
+    </div>
+
+    <div class="footer"><span>♿ Educación Especial · Adaptaciones por perfil</span><span class="caveat-small">TEA · TDAH · Dislexia · DCD</span><span class="brand">carlotalopezperedo.es</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE 13: DIARIO DE AULA -->
+<div class="page">
+  <div class="blob-tr blob-verde" style="opacity:0.10;"></div>
+  <div class="blob-bl blob-acento" style="opacity:0.10;"></div>
+  <div class="content">
+    <header class="header">
+      <div class="header-left">
+        <img class="logo" src="https://carlotalopezperedo.es/wp-content/uploads/2019/04/cropped-Logo-PNG.png" alt="CLP">
+        <div class="header-title"><h1>Neuroeducación en Acción</h1><h2>Superpoderes para el Aula · CTIF Madrid</h2></div>
+      </div>
+      <div class="header-badge verde"><span class="badge-num">📓</span><span class="badge-label">Diario</span></div>
+    </header>
+
+    <div class="section-title">
+      <div class="section-icon verde">📓</div>
+      <h3><span class="hl-verde">Diario de Aula</span> · Observación semanal</h3>
+    </div>
+
+    <div style="font-size:7.5pt;color:#888;margin-bottom:5px;">Nombre del docente: ______________________________ · Semana del: ____________________</div>
+
+    <table class="diary-table">
+      <thead><tr><th>Día</th><th>Ejercicio realizado</th><th>Grupo / Curso</th><th>Sistema</th><th>Observaciones</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:700;color:var(--verde);">Lun</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td style="font-weight:700;color:var(--verde);">Mar</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td style="font-weight:700;color:var(--verde);">Mié</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td style="font-weight:700;color:var(--verde);">Jue</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td style="font-weight:700;color:var(--verde);">Vie</td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:5px;">
+      <div style="border:1.5px solid var(--verde-claro);border-radius:7px;padding:6px;background:var(--mint);">
+        <div style="font-size:7.5pt;font-weight:700;color:var(--verde);margin-bottom:4px;">🌟 ¿Qué ejercicio funcionó mejor esta semana?</div>
+        <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+      </div>
+      <div style="border:1.5px solid var(--acento-claro);border-radius:7px;padding:6px;background:#fff8f5;">
+        <div style="font-size:7.5pt;font-weight:700;color:var(--acento);margin-bottom:4px;">👀 ¿Qué alumno/a lo necesitaba más?</div>
+        <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div style="font-size:7.5pt;color:#888;margin-bottom:5px;">Semana del: ______________________</div>
+    <table class="diary-table">
+      <thead><tr><th>Día</th><th>Ejercicio realizado</th><th>Grupo / Curso</th><th>Sistema</th><th>Observaciones</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:700;color:var(--verde);">Lun</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td style="font-weight:700;color:var(--verde);">Mar</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td style="font-weight:700;color:var(--verde);">Mié</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td style="font-weight:700;color:var(--verde);">Jue</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td style="font-weight:700;color:var(--verde);">Vie</td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:4px;">
+      <div style="border:1.5px solid var(--verde-claro);border-radius:7px;padding:6px;background:var(--mint);">
+        <div style="font-size:7.5pt;font-weight:700;color:var(--verde);margin-bottom:4px;">🌟 ¿Qué ejercicio funcionó mejor?</div>
+        <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+      </div>
+      <div style="border:1.5px solid var(--acento-claro);border-radius:7px;padding:6px;background:#fff8f5;">
+        <div style="font-size:7.5pt;font-weight:700;color:var(--acento);margin-bottom:4px;">💡 Ajuste para la semana siguiente</div>
+        <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+      </div>
+    </div>
+
+    <div class="footer"><span>📓 Diario de Aula · Observación Semanal</span><span class="caveat-small">Registro sensoriomotor</span><span class="brand">carlotalopezperedo.es</span></div>
+  </div>
+</div>
+
+</body>
+</html>
